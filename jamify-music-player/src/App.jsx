@@ -6,12 +6,12 @@ import { ArtistsPage } from './pages/ArtistsPage';
 import { LikedSongsPage } from './pages/LikedSongsPage';
 import { LocalFilesPage } from './pages/LocalFilesPage';
 import { NewPlaylistsPage } from './pages/NewPlaylistsPage';
+import { ArtistsDetailPage } from './pages/details/ArtistsDetailPage';
+import { AlbumsDetailPage }  from './pages/details/AlbumsDetailPage';
 import './App.css';
-import { ArtistsDetailPage } from './pages/ArtistsDetailPage';
 
 function App() {
   const [currentIndex, setCurrentIndex] = useState(0);
-  const [artistIndex, setArtistIndex] = useState(0);
   const [songs, setSongs] = useState([{
     title: 'Stand Tall',
     artist: 'Rapsody',
@@ -129,9 +129,20 @@ function App() {
                 currentIndex={currentIndex}
                 setCurrentIndex={setCurrentIndex}
                 songs={songs}
-              />}
+              />
+            }
           />
 
+          <Route
+            path='/album-details'
+            element={
+              <AlbumsDetailPage
+                currentIndex={currentIndex}
+                setCurrentIndex={setCurrentIndex}
+                songs={songs}
+              />
+            }
+          />
         </Routes>
       </BrowserRouter>
     </>

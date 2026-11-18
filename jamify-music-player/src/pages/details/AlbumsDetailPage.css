@@ -11,17 +11,18 @@
   display: flex;
   align-items: flex-end;
   gap: 24px;
-  background: linear-gradient(135deg, #2b5876, #121212);
+  background: linear-gradient(135deg, #2b5876, #181818);
   padding: 30px;
-  border-radius: 12px;
+  border-radius: 5px;
   color: #ffffff;
+  box-shadow: inset  0px -20px 40px rgba(24, 24, 24, 1);
 }
 
 .album-hero-cover {
   width: 160px;
   height: 160px;
   border-radius: 8px;
-  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.4);
+  box-shadow: 0 0px 24px rgba(0, 0, 0, 0.4);
   flex-shrink: 0;
 }
 

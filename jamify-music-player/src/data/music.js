@@ -10,7 +10,8 @@ export const musicLibrary = [{
     tracks: [{
       title: 'Stand Tall',
       isLiked: true,
-      trackId: 'track-1'
+      trackId: 'track-1',
+      audio: 'media/Stand Tall(MP3_160K).mp3'
     }]
   }]
 }, {
@@ -25,22 +26,68 @@ export const musicLibrary = [{
     tracks: [{
       title: 'The Cut Off',
       isLiked: true,
-      trackId: 'track-2'
+      trackId: 'track-2',
+      audio: 'media/The Cut Off(MP3_160K) (1).mp3'
+    }]}, {
+      albumId: 'album-4',
+      albumTitle: 'Friday Night Lights',
+      coverArt: 'images/image-4.jpeg',
+      year: 2019,
+      tracks: [{
+        title: 'Too Deep for the Intro',
+        isLiked: false,
+        trackId: 'track-4',
+        audio: 'media/Too Deep for the Intro(MP3_160K).mp3'
+      }]
+    }] 
+  }, {
+    artist: 'Dear Silas',
+    artistImage: 'images/image-artist-3.jpeg',
+    artistId: '3',
+    albums: [{
+      albumId: 'album-3',
+      albumTitle: 'SophistiRatchet: RED',
+      coverArt: 'images/image-3.jpeg',
+      year: 2025,
+      tracks: [{
+        title: 'TOO COOL',
+        isLiked: true,
+        trackId: 'track-3',
+        audio: 'media/TOO COOL (Clean Version)(MP3_160K).mp3'
+      }]
     }]
-  }]
-}, {
-  artist: 'Dear Silas',
-  artistImage: 'images/image-artist-3.jpeg',
-  artistId: '3',
-  albums: [{
-    albumId: 'album-3',
-    albumTitle: 'SophistiRatchet: RED',
-    coverArt: 'images/image-3.jpeg',
-    year: 2025,
-    tracks: [{
-      title: 'TOO COOL',
-      isLiked: true,
-      trackId: 'track-3'
+  }, {
+    artist: 'Nujabes',
+    featuredArtist: 'Substantial',
+    artistImage: 'images/image-artist-4.jpeg',
+    artistId: '4',
+    albums: [{
+      albumId: 'album-5',
+      albumTitle: 'Metaphorical Music',
+      coverArt: 'images/image-5.jpeg',
+      year: 2025,
+      tracks: [{
+        title: 'Think Different',
+        isLiked: true,
+        trackId: 'track-5',
+        audio: 'media/Think Different(MP3_160K) (1).mp3'
+      }]
     }]
-  }]
-}]
+  }, {
+    artist: 'Jaxon Mune',
+    artistImage: 'images/image-artist-5.jpeg',
+    artistId: '5',
+    albums: [{
+      albumId: 'album-6',
+      albumTitle: '512 To The 210',
+      coverArt: 'images/image-6.jpeg',
+      year: 2024,
+      tracks: [{
+        title: 'Tension',
+        isLiked: true,
+        trackId: 'track-6',
+        audio: 'media/Tension(MP3_160K).mp3'
+      }]
+    }]
+  }
+]

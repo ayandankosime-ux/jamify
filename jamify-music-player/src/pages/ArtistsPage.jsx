@@ -22,6 +22,14 @@ export function ArtistsPage({ currentIndex, setCurrentIndex, songs }) {
           <section className="artists-grid">
 
             {artists.map((artist) => {
+              const allTracks = artists.flatMap((artist) => {
+                return (
+                  artist.albums
+                )
+              })
+
+              console.log(allTracks);
+
               return (
                 <div className="artist-card" data-artist="Moses Sumney" key={artist.artistId}>
                   <Link to='/artist-details' className='link'>

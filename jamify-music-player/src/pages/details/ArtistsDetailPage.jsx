@@ -74,7 +74,7 @@ export function ArtistsDetailPage({ currentIndex, setCurrentIndex, songs }) {
                   <img className="album-cover cover-1" src={album.coverArt} />
                   <div className="album-info">
                     <h3 className="album-title">{album.albumTitle}</h3>
-                    <span className="album-meta">Album • {album.tracks.length}</span>
+                    <span className="album-meta">Album • {album.tracks.length} Tracks</span>
                   </div>
                 </div>
               </div>

@@ -1,8 +1,16 @@
 import { BottomPlaybar } from "../../components/BottomPlaybar";
 import { Sidebar } from "../../components/Sidebar";
+import { musicLibrary } from "../../data/music";
 import './AlbumsDetailPage.css';
 
 export function AlbumsDetailPage({ currentIndex, setCurrentIndex, songs }) {
+  const artist = musicLibrary[currentIndex];
+  const album = artist.albums[0];
+  const allTracks = album.tracks.map((track) => ({
+    ...track,
+    artist: artist.artist
+  }))
+
   return (
     <div className="app-container">
 
@@ -11,16 +19,16 @@ export function AlbumsDetailPage({ currentIndex, setCurrentIndex, songs }) {
       <main className="main-content">
 
         <section className="album-hero">
-          <div className="album-hero-cover cover-1"></div>
+          <img className="album-hero-cover cover-1" src={album.coverArt} />
           <div className="album-hero-details">
             <span className="album-type">ALBUM</span>
-            <h1>Arofan</h1>
+            <h1>{album.albumTitle}</h1>
             <div className="album-metadata">
-              <span className="artist-link">Moses Sumney</span>
+              <span className="artist-link">{artist.artist}</span>
               <span className="dot">•</span>
-              <span className="release-year">2023</span>
+              <span className="release-year">{album.year}</span>
               <span className="dot">•</span>
-              <span className="track-count">2 songs, 8 min 20 sec</span>
+              <span className="track-count">{allTracks.length} songs, 8 min 20 sec</span>
             </div>
           </div>
         </section>
@@ -41,28 +49,21 @@ export function AlbumsDetailPage({ currentIndex, setCurrentIndex, songs }) {
               </tr>
             </thead>
             <tbody>
-              <tr className="song-row" data-src="tracks/doomed.mp3">
-                <td>01</td>
-                <td className="track-details">
-                  <div>
-                    <p className="title">Doomed</p>
-                    <p className="artist">Moses Sumney</p>
-                  </div>
-                </td>
-                <td>1,240,500</td>
-                <td>4:30</td>
-              </tr>
-              <tr className="song-row" data-src="tracks/lonely-world.mp3">
-                <td>02</td>
-                <td className="track-details">
-                  <div>
-                    <p className="title">Lonely World</p>
-                    <p className="artist">Moses Sumney</p>
-                  </div>
-                </td>
-                <td>890,200</td>
-                <td>3:50</td>
-              </tr>
+              {allTracks.map((track, index) => {
+                return (
+                  <tr className="song-row" data-src={"tracks/doomed.mp3"}>
+                    <td>0{index + 1}</td>
+                    <td className="track-details">
+                      <div>
+                        <p className="title">{track.title}</p>
+                        <p className="artist">{track.artist}</p>
+                      </div>
+                    </td>
+                    <td>1,240,500</td>
+                    <td>4:30</td>
+                  </tr>
+                )
+              })}
             </tbody>
           </table>
         </section>
