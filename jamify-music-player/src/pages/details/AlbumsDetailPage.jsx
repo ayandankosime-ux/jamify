@@ -3,12 +3,13 @@ import { Sidebar } from "../../components/Sidebar";
 import { musicLibrary } from "../../data/music";
 import './AlbumsDetailPage.css';
 
-export function AlbumsDetailPage({ currentIndex, setCurrentIndex, songs }) {
-  const artist = musicLibrary[currentIndex];
+export function AlbumsDetailPage() {
+  const artist = musicLibrary[1];
   const album = artist.albums[0];
   const allTracks = album.tracks.map((track) => ({
     ...track,
-    artist: artist.artist
+    artist: artist.artist,
+    coverArt: artist.albums[0].coverArt
   }))
 
   return (
@@ -51,9 +52,10 @@ export function AlbumsDetailPage({ currentIndex, setCurrentIndex, songs }) {
             <tbody>
               {allTracks.map((track, index) => {
                 return (
-                  <tr className="song-row" data-src={"tracks/doomed.mp3"}>
+                  <tr className="song-row" data-src={track.audio} key={track.trackId}>
                     <td>0{index + 1}</td>
                     <td className="track-details">
+                      <img className="thumb" src={track.coverArt} />
                       <div>
                         <p className="title">{track.title}</p>
                         <p className="artist">{track.artist}</p>
@@ -70,11 +72,7 @@ export function AlbumsDetailPage({ currentIndex, setCurrentIndex, songs }) {
 
       </main>
 
-      <BottomPlaybar
-        currentIndex={currentIndex}
-        setCurrentIndex={setCurrentIndex}
-        songs={songs}
-      />
+      <BottomPlaybar />
 
     </div>
   )

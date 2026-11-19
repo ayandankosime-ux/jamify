@@ -1,23 +1,21 @@
 import { BottomPlaybar } from '../components/BottomPlaybar';
 import { Sidebar } from '../components/Sidebar';
 import { useState } from 'react';
+import { allAlbums, allTracks } from '../data/music';
 
 
-export function LibraryPage({ currentIndex, setCurrentIndex, songs }) {
+export function LibraryPage() {
   const [searchItem, setSearchItem] = useState('');
-  const [filteredSongs, setFilteredSongs] = useState(songs);
+  const [filteredTracks, setFilteredTracks] = useState(allTracks);
 
   const handleSearchInput = (e) => {
     const searchTerm = e.target.value.toLowerCase();
     setSearchItem(searchTerm);
 
-    const filteredList = songs.filter((song) => song.album.toLowerCase().includes(searchTerm) || song.artist.toLowerCase().includes(searchTerm) || song.title.toLowerCase().includes(searchTerm));
+    const filteredList = allTracks.filter((track) => track.album.toLowerCase().includes(searchTerm) || track.artist.toLowerCase().includes(searchTerm) || track.title.toLowerCase().includes(searchTerm));
 
-    setFilteredSongs(filteredList);
+    setFilteredTracks(filteredList);
   }
-
-
-
 
 
   return (
@@ -46,9 +44,9 @@ export function LibraryPage({ currentIndex, setCurrentIndex, songs }) {
 
           <section className="collection-grid">
 
-            {filteredSongs.map((song, index) => {
+            {allAlbums.map((song) => {
               return (
-                <div className={`card card-${index + 1}`} key={song.id} >
+                <div className='card card-2' key={song.id} >
                   <span className="time-tag">Album</span>
                   <div className="card-info">
                     <h3>{song.album}</h3>
@@ -73,36 +71,36 @@ export function LibraryPage({ currentIndex, setCurrentIndex, songs }) {
               </thead>
               <tbody>
 
-                {filteredSongs.map((song, index) => {
-                  function handleClick() {
-                    const originalIndex = songs.findIndex((s) => s.id === song.id);
+                {filteredTracks.map((track, index) => {
+                  /*function handleClick() {
+                    const originalIndex = allTracks.findIndex((t) => t.trackId === track.trackId);
 
                     setCurrentIndex(originalIndex);
-                  }
+                  }*/
 
                   function handleLikeButtonClick() {
-                    if (song.isLiked === true) {
-                      song.isLiked = false;
+                    if (track.isLiked === true) {
+                      track.isLiked = false;
 
                     } else {
-                      song.isLiked = true;
+                      track.isLiked = true;
 
                     }
 
-                    console.log(song.isLiked);
+                    console.log(track.isLiked);
                   }
 
                   return (
-                    <tr className="song-row" data-src={song.audio} key={song.id} onClick={handleClick}>
+                    <tr className="song-row" data-src={track.audio} key={track.trackId}>
                       <td>{index + 1}</td>
                       <td className="track-details">
-                        <img className="thumb" src={song.albumImage} />
+                        <img className="thumb" src={track.coverArt} />
                         <div>
-                          <p className="title">{song.title}</p>
-                          <p className="artist">{song.artist}</p>
+                          <p className="title">{track.title}</p>
+                          <p className="artist">{track.artist}</p>
                         </div>
                       </td>
-                      <td>{song.album}</td>
+                      <td>{track.album}</td>
                       <td>4:30</td>
                       <td>
                         <button
@@ -122,11 +120,7 @@ export function LibraryPage({ currentIndex, setCurrentIndex, songs }) {
         </main>
 
 
-        <BottomPlaybar
-          currentIndex={currentIndex}
-          setCurrentIndex={setCurrentIndex}
-          songs={songs}
-        />
+        <BottomPlaybar />
 
       </div>
     </>

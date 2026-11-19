@@ -1,8 +1,10 @@
 import { useState, useRef, useEffect } from 'react';
 import formatTime from '../utils/formatTime';
+import { allTracks } from '../data/music';
 import './BottomPlaybar.css'
 
-export function BottomPlaybar({ currentIndex, setCurrentIndex, songs }) {
+export function BottomPlaybar() {
+  const [currentIndex, setCurrentIndex] = useState(0);
   const [isPlaying, setIsPlaying] = useState(false);
   const [duration, setDuration] = useState(0);
   const [currentTime, setCurrentTime] = useState(0);
@@ -19,7 +21,7 @@ export function BottomPlaybar({ currentIndex, setCurrentIndex, songs }) {
 
   }, [isPlaying, currentIndex]);
 
-  const currentSong = songs[currentIndex];
+  const currentSong = allTracks[currentIndex];
 
   function handleLoadedMetadata() {
     if (audioRef.current) {
@@ -40,7 +42,7 @@ export function BottomPlaybar({ currentIndex, setCurrentIndex, songs }) {
   function handleNextButton() {
     setCurrentIndex((count) => count + 1);
 
-    if (currentIndex > songs.length - 2) {
+    if (currentIndex > allTracks.length - 2) {
       setCurrentIndex(0);
     }
 
@@ -51,7 +53,7 @@ export function BottomPlaybar({ currentIndex, setCurrentIndex, songs }) {
     setCurrentIndex((count) => count - 1);
 
     if (currentIndex < 1) {
-      setCurrentIndex(songs.length - 1);
+      setCurrentIndex(allTracks.length - 1);
     }
 
     setIsPlaying(true);
@@ -76,7 +78,7 @@ export function BottomPlaybar({ currentIndex, setCurrentIndex, songs }) {
       <footer className="player-bar">
 
         <div className="now-playing">
-          <img className="player-thumb" src={currentSong.albumImage}></img>
+          <img className="player-thumb" src={currentSong.coverArt}></img>
           <div className="player-meta">
             <p className="player-title">{currentSong.title}</p>
             <p className="player-artist">{currentSong.artist}</p>

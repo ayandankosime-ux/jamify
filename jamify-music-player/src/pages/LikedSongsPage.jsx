@@ -1,9 +1,10 @@
 import { BottomPlaybar } from '../components/BottomPlaybar';
 import { Sidebar } from '../components/Sidebar';
+import { allTracks } from '../data/music';
 import './LikedSongsPage.css'
 
-export function LikedSongsPage({ currentIndex, setCurrentIndex, songs }) {
-  const likedSongs = songs.filter((song) => song.isLiked === true);
+export function LikedSongsPage() {
+  const likedSongs = allTracks.filter((song) => song.isLiked === true);
 
   return (
     <>
@@ -35,41 +36,35 @@ export function LikedSongsPage({ currentIndex, setCurrentIndex, songs }) {
               </thead>
               <tbody id="likedSongsBody">
 
-                {
-
-
-                  likedSongs.map((song, index) => {
-                    function handleClick() {
-                      const originalIndex = songs.findIndex((s) => s.id === song.id);
-
-                      setCurrentIndex(originalIndex);
-                    }
+                {likedSongs.map((track, index) => {
 
                     function handleLikeButtonClick() {
-                    if (song.isLiked === true) {
-                      song.isLiked = false;
+                      if (track.isLiked === true) {
+                        track.isLiked = false;
 
-                    } else {
-                      song.isLiked = true;
+                      } else {
+                        track.isLiked = true;
 
+                      }
+
+                      console.log(track.isLiked);
                     }
 
-                    console.log(song.isLiked);
-                  }
-
                     return (
-                      <tr className="song-row" data-src={song.audio} key={song.id} onClick={handleClick}>
+                      <tr className="song-row" data-src={track.audio} key={track.trackId} >
                         <td>{index + 1}</td>
                         <td className="track-details">
-                          <img className="thumb cover-1" src={song.albumImage} />
+                          <img className="thumb cover-1" src={track.coverArt} />
                           <div>
-                            <p className="title">{song.title}</p>
-                            <p className="artist">{song.artist}</p>
+                            <p className="title">{track.title}</p>
+                            <p className="artist">{track.artist}</p>
                           </div>
                         </td>
-                        <td>{song.album}</td>
+                        <td>{track.album}</td>
                         <td>4:30</td>
-                        <td><button className="remove-like-btn" title="Remove from Liked" onClick={handleLikeButtonClick}>❤️</button></td>
+                        <td>
+                          <button className="remove-like-btn" title="Remove from Liked" onClick={handleLikeButtonClick}>❤️</button>
+                        </td>
                       </tr>
                     )
                   })}
@@ -80,11 +75,7 @@ export function LikedSongsPage({ currentIndex, setCurrentIndex, songs }) {
 
         </main>
 
-        <BottomPlaybar
-          currentIndex={currentIndex}
-          setCurrentIndex={setCurrentIndex}
-          songs={songs}
-        />
+        <BottomPlaybar />
 
       </div>
     </>

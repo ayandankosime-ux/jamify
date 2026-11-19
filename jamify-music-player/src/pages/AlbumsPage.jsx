@@ -1,17 +1,15 @@
 // import { Header } from '../components/Header';
 import { BottomPlaybar } from '../components/BottomPlaybar';
 import { Sidebar } from '../components/Sidebar';
-import { musicLibrary } from '../data/music';
+import { allAlbums } from '../data/music';
 import { useState } from 'react';
 import { Link } from 'react-router';
+
 import './AlbumsPage.css';
 
 export function AlbumsPage({ currentIndex, setCurrentIndex, songs }) {
   const [searchItem, setSearchItem] = useState('');
-  const allAlbums = musicLibrary.flatMap(artist => artist.albums.map(album => ({
-    ...album,
-    artist: artist.artist
-  })));
+
   const [filteredAlbums, setFilteredAlbums] = useState(allAlbums);
 
   function handleSearchInput(e) {

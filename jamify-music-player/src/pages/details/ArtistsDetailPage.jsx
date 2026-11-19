@@ -1,15 +1,16 @@
 import { BottomPlaybar } from "../../components/BottomPlaybar";
 import { Sidebar } from "../../components/Sidebar";
-import { musicLibrary } from "../../data/music";
+import { allAlbums, allTracks, musicLibrary } from "../../data/music";
 import './ArtistsDetailPage.css';
 
 
-export function ArtistsDetailPage({ currentIndex, setCurrentIndex, songs }) {
+export function ArtistsDetailPage() {
   // const artistIndex = currentIndex;
-  const music = musicLibrary[0];
-  const { albums } = music;
-  const songTracks = albums[0].tracks;
-
+  const artist = musicLibrary[1];
+  const albums = allAlbums.filter((album) => (album.artist === artist.artist))
+  const artistTracks = allTracks.filter((track) => {
+    return (track.artist === artist.artist);
+  });
 
   return (
     <div className="app-container">
@@ -21,7 +22,7 @@ export function ArtistsDetailPage({ currentIndex, setCurrentIndex, songs }) {
         <section className="artist-hero banner-artist-1">
           <div className="artist-hero-content">
             <span className="verified-badge">✔ Verified Artist</span>
-            <h1>{music.artist}</h1>
+            <h1>{artist.artist}</h1>
             <p className="artist-listeners">45,210 monthly listeners</p>
             <div className="artist-actions">
               <button className="play-artist-btn">&#9654; Play</button>
@@ -43,12 +44,12 @@ export function ArtistsDetailPage({ currentIndex, setCurrentIndex, songs }) {
               </tr>
             </thead>
             <tbody>
-              {songTracks.map((track) => {
+              {artistTracks.map((track, index) => {
                 return (
                   <tr className="song-row" key={track.trackId}>
-                    <td>01</td>
+                    <td>{index + 1}</td>
                     <td className="track-details">
-                      <div className="thumb cover-1" src={track.albumImage} />
+                      <img className="thumb cover-{1}" src={track.coverArt} />
                       <div>
                         <p className="title">{track.title}</p>
                         <p className="artist">{track.artist}</p>
@@ -86,11 +87,7 @@ export function ArtistsDetailPage({ currentIndex, setCurrentIndex, songs }) {
 
       </main>
 
-      <BottomPlaybar
-        currentIndex={currentIndex}
-        setCurrentIndex={setCurrentIndex}
-        songs={songs}
-      />
+      <BottomPlaybar />
     </div>
   )
 }

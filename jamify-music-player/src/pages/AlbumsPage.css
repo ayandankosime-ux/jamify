@@ -34,14 +34,6 @@
   background-color: #333;
 }
 
-/* Gradient Placeholders (Replace with real background-image: url(...) in JS later) */
-.cover-1 { background: linear-gradient(135deg, #2b5876, #4e4376); }
-.cover-2 { background: linear-gradient(135deg, #11998e, #38ef7d); }
-.cover-3 { background: linear-gradient(135deg, #fc4a1a, #f7b733); }
-.cover-4 { background: linear-gradient(135deg, #f093fb, #f5576c); }
-.cover-5 { background: linear-gradient(135deg, #43e97b, #38f9d7); }
-.cover-6 { background: linear-gradient(135deg, #fa709a, #fee140); }
-
 /* Text Metadata Area */
 .album-info {
   display: flex;

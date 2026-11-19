@@ -103,7 +103,7 @@ export const musicLibrary = [{
     tracks: [{
       title: 'Feather',
       isLiked: true,
-      trackId: 'track-9',
+      trackId: 'track-15',
       audio: 'media/Feather (feat. Cise Starr _ Akin from CYNE)(MP3_160K) (1).mp3'
     }]
   }]
@@ -125,3 +125,26 @@ export const musicLibrary = [{
   }]
 }
 ]
+
+
+export const allTracks = musicLibrary.flatMap((artist) => {
+  return (
+    artist.albums.flatMap(album => album.tracks.map(track => ({
+      ...track,
+      artist: artist.artist,
+      coverArt: album.coverArt,
+      album: album.albumTitle
+    })))
+
+  )
+});
+
+export const allAlbums = musicLibrary.flatMap((artist) => {
+  return (
+    artist.albums.map((album) => ({
+      ...album,
+      artist: artist.artist,
+      artistImage: artist.artistImage
+    }))
+  )
+})
