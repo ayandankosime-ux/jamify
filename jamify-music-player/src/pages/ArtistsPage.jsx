@@ -6,7 +6,7 @@ import { Link } from 'react-router';
 import './ArtistsPage.css';
 
 
-export function ArtistsPage({ currentIndex, setCurrentIndex, songs }) {
+export function ArtistsPage({ currentIndex, setCurrentIndex, setArtistPageIndex }) {
   const artists = musicLibrary;
 
   return (
@@ -21,7 +21,7 @@ export function ArtistsPage({ currentIndex, setCurrentIndex, songs }) {
 
           <section className="artists-grid">
 
-            {artists.map((artist) => {
+            {artists.map((artist, index) => {
               const allTracks = artists.flatMap((artist) => {
                 return (
                   artist.albums
@@ -30,8 +30,12 @@ export function ArtistsPage({ currentIndex, setCurrentIndex, songs }) {
 
               console.log(allTracks);
 
+              function handleClick() {
+                setArtistPageIndex(index);
+              }
+
               return (
-                <div className="artist-card" data-artist="Moses Sumney" key={artist.artistId}>
+                <div className="artist-card" data-artist="Moses Sumney" key={artist.artistId} onClick={handleClick}>
                   <Link to='/artist-details' className='link'>
                     <img className="artist-avatar avatar-1" src={artist.artistImage} />
                     <div className="artist-info">
@@ -49,9 +53,8 @@ export function ArtistsPage({ currentIndex, setCurrentIndex, songs }) {
         </main>
 
         <BottomPlaybar
-          currentIndex={currentIndex}
           setCurrentIndex={setCurrentIndex}
-          songs={songs}
+          currentIndex={currentIndex}
         />
 
       </div>

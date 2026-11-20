@@ -7,11 +7,12 @@ import { LocalFilesPage } from './pages/LocalFilesPage';
 import { NewPlaylistsPage } from './pages/NewPlaylistsPage';
 import { ArtistsDetailPage } from './pages/details/ArtistsDetailPage';
 import { AlbumsDetailPage } from './pages/details/AlbumsDetailPage';
-import './App.css';
 import { useState } from 'react';
+import './App.css';
 
 function App() {
-  const [playerTrackId, setPlayerTrackId] = useState('track-2');
+  const [currentIndex, setCurrentIndex] = useState(0);
+  const [artistPageIndex, setArtistPageIndex] = useState(0);
 
   return (
     <>
@@ -21,7 +22,8 @@ function App() {
             path='/'
             element={
               <LibraryPage
-                setPlayerTrackId={setPlayerTrackId}
+              setCurrentIndex={setCurrentIndex}
+              currentIndex={currentIndex}
               />
             }
           />
@@ -30,7 +32,8 @@ function App() {
             path='/albums'
             element={
               <AlbumsPage
-                setPlayerTrackId={setPlayerTrackId}
+              setCurrentIndex={setCurrentIndex}
+              currentIndex={currentIndex}
               />
             }
           />
@@ -39,7 +42,10 @@ function App() {
             path='/artists'
             element={
               <ArtistsPage
-                setPlayerTrackId={setPlayerTrackId}
+              setCurrentIndex={setCurrentIndex}
+              currentIndex={currentIndex}
+              setArtistPageIndex={setArtistPageIndex}
+              artistPageIndex={artistPageIndex}
               />
             }
           />
@@ -48,7 +54,8 @@ function App() {
             path='/liked-songs'
             element={
               <LikedSongsPage
-                setPlayerTrackId={setPlayerTrackId}
+              setCurrentIndex={setCurrentIndex}
+              currentIndex={currentIndex}
               />
             }
           />
@@ -57,7 +64,8 @@ function App() {
             path='/local-files'
             element={
               <LocalFilesPage
-                setPlayerTrackId={setPlayerTrackId}
+              setCurrentIndex={setCurrentIndex}
+              currentIndex={currentIndex}
               />
             }
           />
@@ -66,7 +74,8 @@ function App() {
             path='/new-playlists'
             element={
               <NewPlaylistsPage
-                setPlayerTrackId={setPlayerTrackId}
+              setCurrentIndex={setCurrentIndex}
+              currentIndex={currentIndex}
               />
             }
           />
@@ -75,7 +84,9 @@ function App() {
             path='/artist-details'
             element={
               <ArtistsDetailPage
-                setPlayerTrackId={setPlayerTrackId}
+              setCurrentIndex={setCurrentIndex}
+              currentIndex={currentIndex}
+              artistPageIndex={artistPageIndex}
               />
             }
           />
@@ -84,11 +95,12 @@ function App() {
             path='/album-details'
             element={
               <AlbumsDetailPage
-                setPlayerTrackId={setPlayerTrackId}
+              setCurrentIndex={setCurrentIndex}
+              currentIndex={currentIndex}
               />
             }
           />
-          
+
         </Routes>
       </BrowserRouter>
     </>

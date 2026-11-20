@@ -4,13 +4,13 @@ import { allAlbums, allTracks, musicLibrary } from "../../data/music";
 import './ArtistsDetailPage.css';
 
 
-export function ArtistsDetailPage() {
-  // const artistIndex = currentIndex;
-  const artist = musicLibrary[1];
+export function ArtistsDetailPage({ currentIndex, setCurrentIndex, artistPageIndex }) {
+  const artist = musicLibrary[artistPageIndex];
   const albums = allAlbums.filter((album) => (album.artist === artist.artist))
   const artistTracks = allTracks.filter((track) => {
     return (track.artist === artist.artist);
   });
+
 
   return (
     <div className="app-container">
@@ -87,7 +87,10 @@ export function ArtistsDetailPage() {
 
       </main>
 
-      <BottomPlaybar />
+      <BottomPlaybar
+        setCurrentIndex={setCurrentIndex}
+        currentIndex={currentIndex}
+      />
     </div>
   )
 }
