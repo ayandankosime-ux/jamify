@@ -7,7 +7,7 @@ import { Link } from 'react-router';
 
 import './AlbumsPage.css';
 
-export function AlbumsPage({ currentIndex, setCurrentIndex, songs }) {
+export function AlbumsPage({ currentIndex, setCurrentIndex, setAlbumPageIndex }) {
   const [searchItem, setSearchItem] = useState('');
 
   const [filteredAlbums, setFilteredAlbums] = useState(allAlbums);
@@ -51,8 +51,19 @@ export function AlbumsPage({ currentIndex, setCurrentIndex, songs }) {
           <section className="albums-grid">
 
             {filteredAlbums.map((album) => {
+              function handleClick() {
+                const originalIndex = allAlbums.findIndex(a => a.albumId === album.albumId);
+
+                setAlbumPageIndex(originalIndex);
+              }
+
               return (
-                <div className="album-card" data-album="Arofan" key={album.albumId}>
+                <div
+                  className="album-card"
+                  key={album.albumId}
+                  onClick={handleClick}
+                >
+                  
                   <Link to='/album-details' className='link'>
                     <img className="album-cover cover-1" src={album.coverArt} />
                     <div className="album-info">
@@ -72,9 +83,8 @@ export function AlbumsPage({ currentIndex, setCurrentIndex, songs }) {
         </main>
 
         <BottomPlaybar
-          currentIndex={currentIndex}
           setCurrentIndex={setCurrentIndex}
-          songs={songs}
+          currentIndex={currentIndex}
         />
 
       </div >

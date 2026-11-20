@@ -1,16 +1,23 @@
 import { BottomPlaybar } from "../../components/BottomPlaybar";
 import { Sidebar } from "../../components/Sidebar";
-import { musicLibrary } from "../../data/music";
+import { allAlbums } from "../../data/music";
 import './AlbumsDetailPage.css';
 
-export function AlbumsDetailPage() {
-  const artist = musicLibrary[1];
+export function AlbumsDetailPage({ currentIndex, setCurrentIndex, albumPageIndex }) {
+  /*const artist = allAlbums[albumPageIndex];
   const album = artist.albums[0];
   const allTracks = album.tracks.map((track) => ({
     ...track,
     artist: artist.artist,
     coverArt: artist.albums[0].coverArt
-  }))
+  }))*/
+
+ const album = allAlbums[albumPageIndex];
+ const tracks = album.tracks.map(track => ({
+  ...track,
+    artist: album.artist,
+    coverArt: album.coverArt
+ }));
 
   return (
     <div className="app-container">
@@ -25,11 +32,11 @@ export function AlbumsDetailPage() {
             <span className="album-type">ALBUM</span>
             <h1>{album.albumTitle}</h1>
             <div className="album-metadata">
-              <span className="artist-link">{artist.artist}</span>
+              <span className="artist-link">{album.artist}</span>
               <span className="dot">•</span>
               <span className="release-year">{album.year}</span>
               <span className="dot">•</span>
-              <span className="track-count">{allTracks.length} songs, 8 min 20 sec</span>
+              <span className="track-count">{album.tracks.length} songs, 8 min 20 sec</span>
             </div>
           </div>
         </section>
@@ -50,7 +57,7 @@ export function AlbumsDetailPage() {
               </tr>
             </thead>
             <tbody>
-              {allTracks.map((track, index) => {
+              {tracks.map((track, index) => {
                 return (
                   <tr className="song-row" data-src={track.audio} key={track.trackId}>
                     <td>0{index + 1}</td>
@@ -72,7 +79,10 @@ export function AlbumsDetailPage() {
 
       </main>
 
-      <BottomPlaybar />
+      <BottomPlaybar
+        setCurrentIndex={setCurrentIndex}
+        currentIndex={currentIndex}
+      />
 
     </div>
   )

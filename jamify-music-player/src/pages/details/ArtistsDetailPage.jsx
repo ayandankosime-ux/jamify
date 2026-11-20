@@ -1,10 +1,11 @@
+import { Link } from "react-router";
 import { BottomPlaybar } from "../../components/BottomPlaybar";
 import { Sidebar } from "../../components/Sidebar";
 import { allAlbums, allTracks, musicLibrary } from "../../data/music";
 import './ArtistsDetailPage.css';
 
 
-export function ArtistsDetailPage({ currentIndex, setCurrentIndex, artistPageIndex }) {
+export function ArtistsDetailPage({ currentIndex, setCurrentIndex, artistPageIndex, setAlbumPageIndex }) {
   const artist = musicLibrary[artistPageIndex];
   const albums = allAlbums.filter((album) => (album.artist === artist.artist))
   const artistTracks = allTracks.filter((track) => {
@@ -45,17 +46,27 @@ export function ArtistsDetailPage({ currentIndex, setCurrentIndex, artistPageInd
             </thead>
             <tbody>
               {artistTracks.map((track, index) => {
+                function handleClick() {
+                  const originalIndex = allTracks.findIndex((t) => t.trackId === track.trackId);
+
+                  setCurrentIndex(originalIndex);
+                }
+
                 return (
-                  <tr className="song-row" key={track.trackId}>
+                  <tr
+                    className="song-row"
+                    key={track.trackId}
+                    onClick={handleClick}
+                  >
                     <td>{index + 1}</td>
                     <td className="track-details">
-                      <img className="thumb cover-{1}" src={track.coverArt} />
+                      <img className="thumb" src={track.coverArt} />
                       <div>
                         <p className="title">{track.title}</p>
                         <p className="artist">{track.artist}</p>
                       </div>
                     </td>
-                    <td>{albums.albumTitle}</td>
+                    <td>{track.album}</td>
                     <td>1,240,500</td>
                     <td>4:30</td>
                   </tr>
@@ -69,16 +80,24 @@ export function ArtistsDetailPage({ currentIndex, setCurrentIndex, artistPageInd
         <section className="artist-albums-section">
           <h2>Discography</h2>
           {albums.map((album) => {
+            function handleClick() {
+              const originalIndex = allAlbums.findIndex(a => a.albumId === album.albumId);
+
+              setAlbumPageIndex(originalIndex);
+            }
             return (
-              <div className="albums-grid" key={album.albumId}>
-                <div className="album-card">
-                  <img className="album-cover cover-1" src={album.coverArt} />
-                  <div className="album-info">
-                    <h3 className="album-title">{album.albumTitle}</h3>
-                    <span className="album-meta">Album • {album.tracks.length} Tracks</span>
+              <Link to='/album-details' className="link">
+                <div className="albums-grid" key={album.albumId} onClick={handleClick}>
+                  <div className="album-card">
+                    <img className="album-cover cover-1" src={album.coverArt} />
+                    <div className="album-info">
+                      <h3 className="album-title">{album.albumTitle}</h3>
+                      <span className="album-meta">Album • {album.tracks.length} Tracks</span>
+                    </div>
                   </div>
                 </div>
-              </div>
+              </Link>
+
             )
           })}
 

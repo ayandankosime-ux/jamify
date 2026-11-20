@@ -13,6 +13,7 @@ import './App.css';
 function App() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [artistPageIndex, setArtistPageIndex] = useState(0);
+  const [albumPageIndex, setAlbumPageIndex] = useState(0);
 
   return (
     <>
@@ -34,6 +35,7 @@ function App() {
               <AlbumsPage
               setCurrentIndex={setCurrentIndex}
               currentIndex={currentIndex}
+              setAlbumPageIndex={setAlbumPageIndex}
               />
             }
           />
@@ -87,6 +89,7 @@ function App() {
               setCurrentIndex={setCurrentIndex}
               currentIndex={currentIndex}
               artistPageIndex={artistPageIndex}
+              setAlbumPageIndex={setAlbumPageIndex}
               />
             }
           />
@@ -97,6 +100,7 @@ function App() {
               <AlbumsDetailPage
               setCurrentIndex={setCurrentIndex}
               currentIndex={currentIndex}
+              albumPageIndex={albumPageIndex}
               />
             }
           />

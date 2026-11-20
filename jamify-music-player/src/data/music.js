@@ -147,4 +147,4 @@ export const allAlbums = musicLibrary.flatMap((artist) => {
       artistImage: artist.artistImage
     }))
   )
-})
+});

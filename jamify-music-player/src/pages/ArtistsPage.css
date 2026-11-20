@@ -3,9 +3,6 @@
    ========================================== */
 
 /* Responsive Grid for Artist Cards */
-.link {
-  text-decoration: none;
-}
 
 .artists-grid {
   display: grid;

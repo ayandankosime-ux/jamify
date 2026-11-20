@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { allAlbums, allTracks } from '../data/music';
 
 
-export function LibraryPage() {
+export function LibraryPage({ currentIndex, setCurrentIndex }) {
   const [searchItem, setSearchItem] = useState('');
   const [filteredTracks, setFilteredTracks] = useState(allTracks);
 
@@ -44,13 +44,13 @@ export function LibraryPage() {
 
           <section className="collection-grid">
 
-            {allAlbums.map((song) => {
+            {allAlbums.map((album) => {
               return (
-                <div className='card card-2' key={song.id} >
+                <div className='card card-2' key={album.albumId} >
                   <span className="time-tag">Album</span>
                   <div className="card-info">
-                    <h3>{song.album}</h3>
-                    <p>{song.artist}</p>
+                    <h3>{album.album}</h3>
+                    <p>{album.artist}</p>
                   </div>
                 </div>
               );
@@ -72,11 +72,11 @@ export function LibraryPage() {
               <tbody>
 
                 {filteredTracks.map((track, index) => {
-                  /*function handleClick() {
+                  function handleClick() {
                     const originalIndex = allTracks.findIndex((t) => t.trackId === track.trackId);
 
                     setCurrentIndex(originalIndex);
-                  }*/
+                  }
 
                   function handleLikeButtonClick() {
                     if (track.isLiked === true) {
@@ -86,12 +86,17 @@ export function LibraryPage() {
                       track.isLiked = true;
 
                     }
-
-                    console.log(track.isLiked);
                   }
 
+
                   return (
-                    <tr className="song-row" data-src={track.audio} key={track.trackId}>
+                    <tr
+                      className="song-row"
+                      data-src={track.audio}
+                      key={track.trackId}
+                      onClick={handleClick}
+                    >
+
                       <td>{index + 1}</td>
                       <td className="track-details">
                         <img className="thumb" src={track.coverArt} />
@@ -105,13 +110,17 @@ export function LibraryPage() {
                       <td>
                         <button
                           className="like-btn"
-                          title="Remove from Liked" onClick={handleLikeButtonClick}>
+                          title="Remove from Liked"
+                          onClick={handleLikeButtonClick}
+                        >
                           ❤️
                         </button>
                       </td>
                     </tr>
                   )
-                })}
+                }
+
+                )}
 
               </tbody>
             </table>
@@ -120,7 +129,10 @@ export function LibraryPage() {
         </main>
 
 
-        <BottomPlaybar />
+        <BottomPlaybar
+          setCurrentIndex={setCurrentIndex}
+          currentIndex={currentIndex}
+        />
 
       </div>
     </>

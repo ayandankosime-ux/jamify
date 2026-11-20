@@ -3,8 +3,7 @@ import formatTime from '../utils/formatTime';
 import { allTracks } from '../data/music';
 import './BottomPlaybar.css'
 
-export function BottomPlaybar() {
-  const [currentIndex, setCurrentIndex] = useState(0);
+export function BottomPlaybar({ setCurrentIndex, currentIndex}) {
   const [isPlaying, setIsPlaying] = useState(false);
   const [duration, setDuration] = useState(0);
   const [currentTime, setCurrentTime] = useState(0);

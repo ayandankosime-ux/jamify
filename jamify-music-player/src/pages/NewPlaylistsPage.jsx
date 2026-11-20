@@ -2,7 +2,7 @@ import { BottomPlaybar } from '../components/BottomPlaybar';
 import { Sidebar } from '../components/Sidebar';
 import './NewPlaylistsPage.css'
 
-export function NewPlaylistsPage({ currentIndex, setCurrentIndex, songs }) {
+export function NewPlaylistsPage({ playerTrackId, setPlayerTrackId }) {
   return (
     <>
       <div className="app-container">
@@ -80,9 +80,8 @@ export function NewPlaylistsPage({ currentIndex, setCurrentIndex, songs }) {
         </main>
 
         <BottomPlaybar
-          currentIndex={currentIndex}
-          setCurrentIndex={setCurrentIndex}
-          songs={songs}
+          playerTrackId={playerTrackId}
+          setPlayerTrackId={setPlayerTrackId}
         />
 
       </div>
