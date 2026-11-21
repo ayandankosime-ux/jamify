@@ -5,12 +5,16 @@ import { allAlbums, allTracks, musicLibrary } from "../../data/music";
 import './ArtistsDetailPage.css';
 
 
-export function ArtistsDetailPage({ currentIndex, setCurrentIndex, artistPageIndex, setAlbumPageIndex }) {
+export function ArtistsDetailPage({ currentIndex, setCurrentIndex, artistPageIndex, setAlbumPageIndex, musicArray, setMusicArray }) {
   const artist = musicLibrary[artistPageIndex];
   const albums = allAlbums.filter((album) => (album.artist === artist.artist))
   const artistTracks = allTracks.filter((track) => {
     return (track.artist === artist.artist);
   });
+
+  function handleArrayChangeOnClick() {
+    setMusicArray(artistTracks);
+  }
 
 
   return (
@@ -22,9 +26,7 @@ export function ArtistsDetailPage({ currentIndex, setCurrentIndex, artistPageInd
 
         <section className="artist-hero banner-artist-1">
           <div className="artist-hero-content">
-            <span className="verified-badge">✔ Verified Artist</span>
             <h1>{artist.artist}</h1>
-            <p className="artist-listeners">45,210 monthly listeners</p>
             <div className="artist-actions">
               <button className="play-artist-btn">&#9654; Play</button>
               <button className="follow-btn">Follow</button>
@@ -50,6 +52,7 @@ export function ArtistsDetailPage({ currentIndex, setCurrentIndex, artistPageInd
                   const originalIndex = allTracks.findIndex((t) => t.trackId === track.trackId);
 
                   setCurrentIndex(originalIndex);
+                  handleArrayChangeOnClick();
                 }
 
                 return (
@@ -77,8 +80,9 @@ export function ArtistsDetailPage({ currentIndex, setCurrentIndex, artistPageInd
           </table>
         </section>
 
+        <h2>Discography</h2>
         <section className="artist-albums-section">
-          <h2>Discography</h2>
+
           {albums.map((album) => {
             function handleClick() {
               const originalIndex = allAlbums.findIndex(a => a.albumId === album.albumId);
@@ -109,6 +113,7 @@ export function ArtistsDetailPage({ currentIndex, setCurrentIndex, artistPageInd
       <BottomPlaybar
         setCurrentIndex={setCurrentIndex}
         currentIndex={currentIndex}
+        musicArray={musicArray}
       />
     </div>
   )

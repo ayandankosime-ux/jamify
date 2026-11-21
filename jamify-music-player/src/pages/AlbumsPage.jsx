@@ -7,7 +7,7 @@ import { Link } from 'react-router';
 
 import './AlbumsPage.css';
 
-export function AlbumsPage({ currentIndex, setCurrentIndex, setAlbumPageIndex }) {
+export function AlbumsPage({ currentIndex, setCurrentIndex, setAlbumPageIndex, musicArray }) {
   const [searchItem, setSearchItem] = useState('');
 
   const [filteredAlbums, setFilteredAlbums] = useState(allAlbums);
@@ -73,8 +73,6 @@ export function AlbumsPage({ currentIndex, setCurrentIndex, setAlbumPageIndex })
                     </div>
                   </Link>
                 </div>
-
-
               )
             })}
 
@@ -85,6 +83,7 @@ export function AlbumsPage({ currentIndex, setCurrentIndex, setAlbumPageIndex })
         <BottomPlaybar
           setCurrentIndex={setCurrentIndex}
           currentIndex={currentIndex}
+          musicArray={musicArray}
         />
 
       </div >

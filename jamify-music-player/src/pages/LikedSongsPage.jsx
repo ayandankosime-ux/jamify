@@ -3,7 +3,7 @@ import { Sidebar } from '../components/Sidebar';
 import { allTracks } from '../data/music';
 import './LikedSongsPage.css'
 
-export function LikedSongsPage({ currentIndex, setCurrentIndex }) {
+export function LikedSongsPage({ currentIndex, setCurrentIndex, musicArray }) {
   const likedSongs = allTracks.filter((song) => song.isLiked === true);
   console.log(likedSongs);
 

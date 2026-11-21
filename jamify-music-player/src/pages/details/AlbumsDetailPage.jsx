@@ -3,7 +3,7 @@ import { Sidebar } from "../../components/Sidebar";
 import { allAlbums } from "../../data/music";
 import './AlbumsDetailPage.css';
 
-export function AlbumsDetailPage({ currentIndex, setCurrentIndex, albumPageIndex }) {
+export function AlbumsDetailPage({ currentIndex, setCurrentIndex, albumPageIndex, musicArray, setMusicArray }) {
   /*const artist = allAlbums[albumPageIndex];
   const album = artist.albums[0];
   const allTracks = album.tracks.map((track) => ({
@@ -12,12 +12,16 @@ export function AlbumsDetailPage({ currentIndex, setCurrentIndex, albumPageIndex
     coverArt: artist.albums[0].coverArt
   }))*/
 
- const album = allAlbums[albumPageIndex];
- const tracks = album.tracks.map(track => ({
-  ...track,
+  const album = allAlbums[albumPageIndex];
+  const tracks = album.tracks.map(track => ({
+    ...track,
     artist: album.artist,
     coverArt: album.coverArt
- }));
+  }));
+
+  function handleArrayChangeOnClick() {
+    setMusicArray(tracks);
+  }
 
   return (
     <div className="app-container">
@@ -42,7 +46,7 @@ export function AlbumsDetailPage({ currentIndex, setCurrentIndex, albumPageIndex
         </section>
 
         <section className="album-actions-bar">
-          <button className="play-album-btn">&#9654; Play</button>
+          <button className="play-album-btn" onClick={handleArrayChangeOnClick}>&#9654; Play</button>
           <button className="favorite-album-btn" title="Save to Liked">❤️</button>
         </section>
 
@@ -58,8 +62,15 @@ export function AlbumsDetailPage({ currentIndex, setCurrentIndex, albumPageIndex
             </thead>
             <tbody>
               {tracks.map((track, index) => {
+                function handleClick() {
+                  const originalIndex = tracks.findIndex((t) => t.trackId === track.trackId);
+
+                  setCurrentIndex(originalIndex);
+                  handleArrayChangeOnClick()
+                }
+
                 return (
-                  <tr className="song-row" data-src={track.audio} key={track.trackId}>
+                  <tr className="song-row" data-src={track.audio} key={track.trackId} onClick={handleClick}>
                     <td>0{index + 1}</td>
                     <td className="track-details">
                       <img className="thumb" src={track.coverArt} />
@@ -82,6 +93,7 @@ export function AlbumsDetailPage({ currentIndex, setCurrentIndex, albumPageIndex
       <BottomPlaybar
         setCurrentIndex={setCurrentIndex}
         currentIndex={currentIndex}
+        musicArray={musicArray}
       />
 
     </div>

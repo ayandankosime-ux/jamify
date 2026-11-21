@@ -6,7 +6,7 @@ import { Link } from 'react-router';
 import './ArtistsPage.css';
 
 
-export function ArtistsPage({ currentIndex, setCurrentIndex, setArtistPageIndex }) {
+export function ArtistsPage({ currentIndex, setCurrentIndex, setArtistPageIndex, musicArray }) {
   const artists = musicLibrary;
 
   return (
@@ -27,8 +27,6 @@ export function ArtistsPage({ currentIndex, setCurrentIndex, setArtistPageIndex 
                   artist.albums
                 )
               })
-
-              console.log(allTracks);
 
               function handleClick() {
                 setArtistPageIndex(index);
@@ -55,6 +53,7 @@ export function ArtistsPage({ currentIndex, setCurrentIndex, setArtistPageIndex 
         <BottomPlaybar
           setCurrentIndex={setCurrentIndex}
           currentIndex={currentIndex}
+          musicArray={musicArray}
         />
 
       </div>

@@ -2,8 +2,9 @@ import { Header } from '../components/Header';
 import { BottomPlaybar } from '../components/BottomPlaybar';
 import { Sidebar } from '../components/Sidebar';
 import './LocalFilesPage.css'
+import { allTracks } from '../data/music';
 
-export function LocalFilesPage({ playerTrackId, setPlayerTrackId }) {
+export function LocalFilesPage({ currentIndex, setCurrentIndex }) {
   return (
     <>
       <div className="app-container">
@@ -28,7 +29,7 @@ export function LocalFilesPage({ playerTrackId, setPlayerTrackId }) {
 
           <section className="songs-section">
             <div className="table-header-info">
-              <h2>Scanned Tracks (<span id="localTrackCount">{songs.length}</span>)</h2>
+              <h2>Scanned Tracks (<span id="localTrackCount">{allTracks.length}</span>)</h2>
             </div>
 
             <table className="song-list">
@@ -43,7 +44,7 @@ export function LocalFilesPage({ playerTrackId, setPlayerTrackId }) {
               </thead>
               <tbody id="localFilesBody">
 
-                {songs.map((song, index) => {
+                {allTracks.map((song, index) => {
                   return (
                     <tr className="song-row" data-src={song.audio} key={song.id}>
                       <td>{index + 1}</td>
@@ -68,8 +69,8 @@ export function LocalFilesPage({ playerTrackId, setPlayerTrackId }) {
         </main>
 
         <BottomPlaybar
-          playerTrackId={playerTrackId}
-          setPlayerTrackId={setPlayerTrackId}
+          setCurrentIndex={setCurrentIndex}
+          currentIndex={currentIndex}
         />
 
       </div>

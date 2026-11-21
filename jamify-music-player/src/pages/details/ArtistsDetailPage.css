@@ -170,16 +170,18 @@
 .artist-albums-section {
   margin-top: 10px;
   width: 100%;
+  display: flex;
+  gap: 15px;
 }
 
 .albums-grid {
-  display: grid;
-  grid-template-columns: repeat(auto-fill, minmax(170px, 170px));
-  gap: 20px;
+  display: flex;
+  flex-wrap: wrap;
 }
 
 .album-card {
   background-color: #242424;
+  width: 200px;
   border-radius: 8px;
   padding: 16px;
   display: flex;

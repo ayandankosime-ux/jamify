@@ -4,7 +4,7 @@ import { useState } from 'react';
 import { allAlbums, allTracks } from '../data/music';
 
 
-export function LibraryPage({ currentIndex, setCurrentIndex }) {
+export function LibraryPage({ currentIndex, setCurrentIndex, musicArray, setMusicArray }) {
   const [searchItem, setSearchItem] = useState('');
   const [filteredTracks, setFilteredTracks] = useState(allTracks);
 
@@ -76,6 +76,7 @@ export function LibraryPage({ currentIndex, setCurrentIndex }) {
                     const originalIndex = allTracks.findIndex((t) => t.trackId === track.trackId);
 
                     setCurrentIndex(originalIndex);
+                    setMusicArray(allTracks);
                   }
 
                   function handleLikeButtonClick() {
@@ -132,6 +133,7 @@ export function LibraryPage({ currentIndex, setCurrentIndex }) {
         <BottomPlaybar
           setCurrentIndex={setCurrentIndex}
           currentIndex={currentIndex}
+          musicArray={musicArray}
         />
 
       </div>

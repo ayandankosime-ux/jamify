@@ -1,9 +1,8 @@
 import { useState, useRef, useEffect } from 'react';
 import formatTime from '../utils/formatTime';
-import { allTracks } from '../data/music';
 import './BottomPlaybar.css'
 
-export function BottomPlaybar({ setCurrentIndex, currentIndex}) {
+export function BottomPlaybar({ setCurrentIndex, currentIndex, musicArray }) {
   const [isPlaying, setIsPlaying] = useState(false);
   const [duration, setDuration] = useState(0);
   const [currentTime, setCurrentTime] = useState(0);
@@ -20,7 +19,7 @@ export function BottomPlaybar({ setCurrentIndex, currentIndex}) {
 
   }, [isPlaying, currentIndex]);
 
-  const currentSong = allTracks[currentIndex];
+  const currentSong = musicArray[currentIndex];
 
   function handleLoadedMetadata() {
     if (audioRef.current) {
@@ -41,7 +40,7 @@ export function BottomPlaybar({ setCurrentIndex, currentIndex}) {
   function handleNextButton() {
     setCurrentIndex((count) => count + 1);
 
-    if (currentIndex > allTracks.length - 2) {
+    if (currentIndex > musicArray.length - 2) {
       setCurrentIndex(0);
     }
 
@@ -52,7 +51,7 @@ export function BottomPlaybar({ setCurrentIndex, currentIndex}) {
     setCurrentIndex((count) => count - 1);
 
     if (currentIndex < 1) {
-      setCurrentIndex(allTracks.length - 1);
+      setCurrentIndex(musicArray.length - 1);
     }
 
     setIsPlaying(true);

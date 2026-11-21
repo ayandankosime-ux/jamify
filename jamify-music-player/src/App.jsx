@@ -9,11 +9,13 @@ import { ArtistsDetailPage } from './pages/details/ArtistsDetailPage';
 import { AlbumsDetailPage } from './pages/details/AlbumsDetailPage';
 import { useState } from 'react';
 import './App.css';
+import { allTracks } from './data/music';
 
 function App() {
   const [currentIndex, setCurrentIndex] = useState(0);
   const [artistPageIndex, setArtistPageIndex] = useState(0);
   const [albumPageIndex, setAlbumPageIndex] = useState(0);
+  const [musicArray, setMusicArray] = useState(allTracks);
 
   return (
     <>
@@ -25,6 +27,8 @@ function App() {
               <LibraryPage
               setCurrentIndex={setCurrentIndex}
               currentIndex={currentIndex}
+              musicArray={musicArray}
+              setMusicArray={setMusicArray}
               />
             }
           />
@@ -36,6 +40,7 @@ function App() {
               setCurrentIndex={setCurrentIndex}
               currentIndex={currentIndex}
               setAlbumPageIndex={setAlbumPageIndex}
+              musicArray={musicArray}
               />
             }
           />
@@ -48,6 +53,7 @@ function App() {
               currentIndex={currentIndex}
               setArtistPageIndex={setArtistPageIndex}
               artistPageIndex={artistPageIndex}
+              musicArray={musicArray}
               />
             }
           />
@@ -90,6 +96,8 @@ function App() {
               currentIndex={currentIndex}
               artistPageIndex={artistPageIndex}
               setAlbumPageIndex={setAlbumPageIndex}
+              musicArray={musicArray}
+              setMusicArray={setMusicArray}
               />
             }
           />
@@ -101,6 +109,8 @@ function App() {
               setCurrentIndex={setCurrentIndex}
               currentIndex={currentIndex}
               albumPageIndex={albumPageIndex}
+              setMusicArray={setMusicArray}
+              musicArray={musicArray}
               />
             }
           />
