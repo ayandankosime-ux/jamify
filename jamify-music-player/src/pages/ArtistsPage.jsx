@@ -22,12 +22,6 @@ export function ArtistsPage({ currentIndex, setCurrentIndex, setArtistPageIndex,
           <section className="artists-grid">
 
             {artists.map((artist, index) => {
-              const allTracks = artists.flatMap((artist) => {
-                return (
-                  artist.albums
-                )
-              })
-
               function handleClick() {
                 setArtistPageIndex(index);
               }
