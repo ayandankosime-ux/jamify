@@ -3,7 +3,6 @@ import { BottomPlaybar } from "../../components/BottomPlaybar";
 import { Sidebar } from "../../components/Sidebar";
 import { allAlbums, allTracks, musicLibrary } from "../../data/music";
 import './ArtistsDetailPage.css';
-import { useEffect } from "react";
 
 
 export function ArtistsDetailPage({ currentIndex, setCurrentIndex, artistPageIndex, setAlbumPageIndex, musicArray, setMusicArray }) {
@@ -53,7 +52,6 @@ export function ArtistsDetailPage({ currentIndex, setCurrentIndex, artistPageInd
                   const originalIndex = artistTracks.findIndex((t) => t.trackId === track.trackId);
 
                   setCurrentIndex(originalIndex);
-                  console.log(` The recorded index is: ${originalIndex}`);
                   handleArrayChangeOnClick();
                 }
 

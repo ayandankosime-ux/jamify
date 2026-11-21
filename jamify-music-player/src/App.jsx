@@ -29,6 +29,7 @@ function App() {
               currentIndex={currentIndex}
               musicArray={musicArray}
               setMusicArray={setMusicArray}
+              setAlbumPageIndex={setAlbumPageIndex}
               />
             }
           />
@@ -64,6 +65,8 @@ function App() {
               <LikedSongsPage
               setCurrentIndex={setCurrentIndex}
               currentIndex={currentIndex}
+              setMusicArray={setMusicArray}
+              musicArray={musicArray}
               />
             }
           />

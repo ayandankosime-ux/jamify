@@ -1,13 +1,24 @@
-import { Header } from '../components/Header';
 import { BottomPlaybar } from '../components/BottomPlaybar';
 import { Sidebar } from '../components/Sidebar';
 import { musicLibrary } from '../data/music';
+import { useState } from 'react';
 import { Link } from 'react-router';
 import './ArtistsPage.css';
 
 
 export function ArtistsPage({ currentIndex, setCurrentIndex, setArtistPageIndex, musicArray }) {
-  const artists = musicLibrary;
+  const [searchItem, setSearchItem] = useState('');
+  const [filteredArtist, setFilteredArtist] = useState(musicLibrary);
+
+  function handleSearchInput(e) {
+    const searchTerm = e.target.value.toLowerCase();
+    setSearchItem(searchTerm);
+
+    const filteredArtistList = musicLibrary.filter((artist) => artist.artist.toLowerCase().includes(searchTerm));
+
+    setFilteredArtist(filteredArtistList);
+    console.log(searchTerm);
+  }
 
   return (
     <>
@@ -17,11 +28,24 @@ export function ArtistsPage({ currentIndex, setCurrentIndex, setArtistPageIndex,
 
         <main className="main-content">
 
-          <Header pageName='Artists' placeholder='Search artists...' />
+          {/*<Header pageName='Artists' placeholder='Search artists...' /> */}
+
+          <header className="top-header">
+            <h1>Artists</h1>
+            <div className="search-box">
+              <input
+                type="text"
+                id="searchInput"
+                value={searchItem}
+                placeholder="Search artists..."
+                onInput={handleSearchInput}
+              />
+            </div>
+          </header>
 
           <section className="artists-grid">
 
-            {artists.map((artist, index) => {
+            {filteredArtist.map((artist, index) => {
               function handleClick() {
                 setArtistPageIndex(index);
               }

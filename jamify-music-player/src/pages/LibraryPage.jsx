@@ -2,9 +2,17 @@ import { BottomPlaybar } from '../components/BottomPlaybar';
 import { Sidebar } from '../components/Sidebar';
 import { useState } from 'react';
 import { allAlbums, allTracks } from '../data/music';
+import { Link } from 'react-router';
 
 
-export function LibraryPage({ currentIndex, setCurrentIndex, musicArray, setMusicArray }) {
+export function LibraryPage({
+  currentIndex,
+  setCurrentIndex,
+  musicArray,
+  setMusicArray,
+  setAlbumPageIndex
+
+}) {
   const [searchItem, setSearchItem] = useState('');
   const [filteredTracks, setFilteredTracks] = useState(allTracks);
 
@@ -12,7 +20,10 @@ export function LibraryPage({ currentIndex, setCurrentIndex, musicArray, setMusi
     const searchTerm = e.target.value.toLowerCase();
     setSearchItem(searchTerm);
 
-    const filteredList = allTracks.filter((track) => track.album.toLowerCase().includes(searchTerm) || track.artist.toLowerCase().includes(searchTerm) || track.title.toLowerCase().includes(searchTerm));
+    const filteredList = allTracks.filter((track) => track.album.toLowerCase().includes(searchTerm)
+      || track.artist.toLowerCase().includes(searchTerm)
+      || track.title.toLowerCase().includes(searchTerm)
+    );
 
     setFilteredTracks(filteredList);
   }
@@ -45,14 +56,23 @@ export function LibraryPage({ currentIndex, setCurrentIndex, musicArray, setMusi
           <section className="collection-grid">
 
             {allAlbums.map((album) => {
+              const originalAlbumIndex = allAlbums.findIndex(a => a.albumId === album.albumId);
+
+              function handleAlbumClick() {
+                setAlbumPageIndex(originalAlbumIndex);
+              }
+
               return (
-                <div className='card card-2' key={album.albumId} >
-                  <span className="time-tag">Album</span>
-                  <div className="card-info">
-                    <h3>{album.album}</h3>
-                    <p>{album.artist}</p>
+                <Link to='/album-details' className='link'>
+                  <div className='card card-2' key={album.albumId} onClick={handleAlbumClick}>
+                    <span className="time-tag">Album</span>
+                    <div className="card-info">
+                      <h3>{album.albumTitle}</h3>
+                      <p>{album.artist}</p>
+                    </div>
                   </div>
-                </div>
+                </Link>
+
               );
             })}
 
@@ -89,7 +109,6 @@ export function LibraryPage({ currentIndex, setCurrentIndex, musicArray, setMusi
                     }
                   }
 
-
                   return (
                     <tr
                       className="song-row"
@@ -119,16 +138,13 @@ export function LibraryPage({ currentIndex, setCurrentIndex, musicArray, setMusi
                       </td>
                     </tr>
                   )
-                }
-
-                )}
+                })}
 
               </tbody>
             </table>
           </section>
 
         </main>
-
 
         <BottomPlaybar
           setCurrentIndex={setCurrentIndex}

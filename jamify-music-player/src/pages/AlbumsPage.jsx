@@ -44,7 +44,6 @@ export function AlbumsPage({ currentIndex, setCurrentIndex, setAlbumPageIndex, m
                 placeholder="Search albums..."
                 onInput={handleSearchInput}
               />
-
             </div>
           </header>
 

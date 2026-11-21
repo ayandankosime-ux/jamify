@@ -3,9 +3,8 @@ import { Sidebar } from '../components/Sidebar';
 import { allTracks } from '../data/music';
 import './LikedSongsPage.css'
 
-export function LikedSongsPage({ currentIndex, setCurrentIndex, musicArray }) {
+export function LikedSongsPage({ currentIndex, setCurrentIndex, musicArray, setMusicArray }) {
   const likedSongs = allTracks.filter((song) => song.isLiked === true);
-  console.log(likedSongs);
 
   return (
     <>
@@ -38,12 +37,13 @@ export function LikedSongsPage({ currentIndex, setCurrentIndex, musicArray }) {
               <tbody id="likedSongsBody">
 
                 {likedSongs.map((track, index) => {
-                  const originalIndex = allTracks.findIndex(t => (t.trackId === track.trackId));
+                  const originalIndex = likedSongs.findIndex(t => (t.trackId === track.trackId));
 
                   console.log(originalIndex);
 
                   function handleClick() {
                     setCurrentIndex(originalIndex);
+                    setMusicArray(likedSongs);
                   }
 
                   function handleLikeButtonClick() {
@@ -86,6 +86,7 @@ export function LikedSongsPage({ currentIndex, setCurrentIndex, musicArray }) {
         <BottomPlaybar
           setCurrentIndex={setCurrentIndex}
           currentIndex={currentIndex}
+          musicArray={musicArray}
         />
 
       </div>
