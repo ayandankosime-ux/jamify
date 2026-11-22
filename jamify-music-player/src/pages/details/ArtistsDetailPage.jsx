@@ -5,7 +5,17 @@ import { allAlbums, allTracks, musicLibrary } from "../../data/music";
 import './ArtistsDetailPage.css';
 
 
-export function ArtistsDetailPage({ currentIndex, setCurrentIndex, artistPageIndex, setAlbumPageIndex, musicArray, setMusicArray }) {
+export function ArtistsDetailPage({ 
+  currentIndex, 
+  setCurrentIndex, 
+  artistPageIndex, 
+  setAlbumPageIndex, 
+  musicArray, 
+  setMusicArray,
+  isPlaying,
+  setIsPlaying
+
+}) {
   const artist = musicLibrary[artistPageIndex];
   const albums = allAlbums.filter((album) => (album.artist === artist.artist))
   const artistTracks = allTracks.filter((track) => {
@@ -52,10 +62,11 @@ export function ArtistsDetailPage({ currentIndex, setCurrentIndex, artistPageInd
                   const originalIndex = artistTracks.findIndex((t) => t.trackId === track.trackId);
 
                   setCurrentIndex(originalIndex);
+                  setIsPlaying(true);
                   handleArrayChangeOnClick();
                 }
 
-                console.log(track.title, index, track.trackId, );
+                console.log(track.title, index, track.trackId,);
 
                 return (
                   <tr
@@ -92,10 +103,10 @@ export function ArtistsDetailPage({ currentIndex, setCurrentIndex, artistPageInd
               setAlbumPageIndex(originalIndex);
             }
             return (
-              <Link to='/album-details' className="link">
-                <div className="albums-grid" key={album.albumId} onClick={handleClick}>
+              <Link to='/album-details' key={album.albumId} className="link">
+                <div className="albums-grid"  onClick={handleClick}>
                   <div className="album-card">
-                    <img className="album-cover cover-1" src={album.coverArt} />
+                    <img className="album-cover" src={album.coverArt} />
                     <div className="album-info">
                       <h3 className="album-title">{album.albumTitle}</h3>
                       <span className="album-meta">Album • {album.tracks.length} Tracks</span>
@@ -107,7 +118,6 @@ export function ArtistsDetailPage({ currentIndex, setCurrentIndex, artistPageInd
             )
           })}
 
-
         </section>
 
       </main>
@@ -116,6 +126,8 @@ export function ArtistsDetailPage({ currentIndex, setCurrentIndex, artistPageInd
         setCurrentIndex={setCurrentIndex}
         currentIndex={currentIndex}
         musicArray={musicArray}
+        setIsPlaying={setIsPlaying}
+        isPlaying={isPlaying}
       />
     </div>
   )

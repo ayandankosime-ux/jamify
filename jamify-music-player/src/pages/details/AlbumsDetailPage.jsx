@@ -1,9 +1,20 @@
 import { BottomPlaybar } from "../../components/BottomPlaybar";
 import { Sidebar } from "../../components/Sidebar";
 import { allAlbums } from "../../data/music";
+import { Link } from "react-router";
 import './AlbumsDetailPage.css';
 
-export function AlbumsDetailPage({ currentIndex, setCurrentIndex, albumPageIndex, musicArray, setMusicArray }) {
+export function AlbumsDetailPage({
+  currentIndex,
+  setCurrentIndex,
+  albumPageIndex,
+  musicArray,
+  setMusicArray,
+  isPlaying,
+  setIsPlaying, 
+  setArtistPageIndex
+
+}) {
   /*const artist = allAlbums[albumPageIndex];
   const album = artist.albums[0];
   const allTracks = album.tracks.map((track) => ({
@@ -20,7 +31,19 @@ export function AlbumsDetailPage({ currentIndex, setCurrentIndex, albumPageIndex
   }));
 
   function handleArrayChangeOnClick() {
+
+    if (isPlaying === true) {
+      setIsPlaying(false);
+
+    } else {
+      setIsPlaying(true);
+
+    }
     setMusicArray(tracks);
+  }
+
+  function handleArtistPageUpdate() {
+    setArtistPageIndex()
   }
 
   return (
@@ -36,7 +59,12 @@ export function AlbumsDetailPage({ currentIndex, setCurrentIndex, albumPageIndex
             <span className="album-type">ALBUM</span>
             <h1>{album.albumTitle}</h1>
             <div className="album-metadata">
-              <span className="artist-link">{album.artist}</span>
+              <Link to='/artist-details' className="link">
+                <span className="artist-link" onClick={handleArtistPageUpdate}>
+                  {album.artist}
+                </span>
+              </Link>
+
               <span className="dot">•</span>
               <span className="release-year">{album.year}</span>
               <span className="dot">•</span>
@@ -66,14 +94,23 @@ export function AlbumsDetailPage({ currentIndex, setCurrentIndex, albumPageIndex
                   const originalIndex = tracks.findIndex((t) => t.trackId === track.trackId);
 
                   setCurrentIndex(originalIndex);
-                  handleArrayChangeOnClick()
+                  setIsPlaying(true);
+                  handleArrayChangeOnClick();
                 }
 
                 return (
-                  <tr className="song-row" data-src={track.audio} key={track.trackId} onClick={handleClick}>
+                  <tr
+                    className="song-row"
+                    data-src={track.audio}
+                    key={track.trackId}
+                    onClick={handleClick}
+                  >
                     <td>0{index + 1}</td>
                     <td className="track-details">
-                      <img className="thumb" src={track.coverArt} />
+                      <img
+                        className="thumb"
+                        src={track.coverArt}
+                      />
                       <div>
                         <p className="title">{track.title}</p>
                         <p className="artist">{track.artist}</p>
@@ -94,8 +131,10 @@ export function AlbumsDetailPage({ currentIndex, setCurrentIndex, albumPageIndex
         setCurrentIndex={setCurrentIndex}
         currentIndex={currentIndex}
         musicArray={musicArray}
+        setIsPlaying={setIsPlaying}
+        isPlaying={isPlaying}
       />
 
-    </div>
+    </div >
   )
 }

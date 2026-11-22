@@ -3,7 +3,14 @@ import { Sidebar } from '../components/Sidebar';
 import { allTracks } from '../data/music';
 import './LikedSongsPage.css'
 
-export function LikedSongsPage({ currentIndex, setCurrentIndex, musicArray, setMusicArray }) {
+export function LikedSongsPage({ 
+  currentIndex, 
+  setCurrentIndex, 
+  musicArray, 
+  setMusicArray, 
+  setIsPlaying, 
+  isPlaying 
+}) {
   const likedSongs = allTracks.filter((song) => song.isLiked === true);
 
   return (
@@ -44,11 +51,14 @@ export function LikedSongsPage({ currentIndex, setCurrentIndex, musicArray, setM
                   function handleClick() {
                     setCurrentIndex(originalIndex);
                     setMusicArray(likedSongs);
+
+                    setIsPlaying(true);
+
                   }
 
                   function handleLikeButtonClick() {
                     if (track.isLiked === true) {
-                      return track.isLiked = false;
+                      track.isLiked = false;
 
                     } else {
                       return
@@ -87,6 +97,8 @@ export function LikedSongsPage({ currentIndex, setCurrentIndex, musicArray, setM
           setCurrentIndex={setCurrentIndex}
           currentIndex={currentIndex}
           musicArray={musicArray}
+          setIsPlaying={setIsPlaying}
+          isPlaying={isPlaying}
         />
 
       </div>

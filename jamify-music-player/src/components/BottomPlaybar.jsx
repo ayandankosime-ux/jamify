@@ -2,8 +2,13 @@ import { useState, useRef, useEffect } from 'react';
 import formatTime from '../utils/formatTime';
 import './BottomPlaybar.css'
 
-export function BottomPlaybar({ setCurrentIndex, currentIndex, musicArray }) {
-  const [isPlaying, setIsPlaying] = useState(false);
+export function BottomPlaybar({
+  setCurrentIndex,
+  currentIndex,
+  musicArray,
+  setIsPlaying,
+  isPlaying,
+}) {
   const [duration, setDuration] = useState(0);
   const [currentTime, setCurrentTime] = useState(0);
   const [currentVolume, setCurrentVolume] = useState(100);
@@ -97,7 +102,7 @@ export function BottomPlaybar({ setCurrentIndex, currentIndex, musicArray }) {
             <input
               type="range"
               id="progressBar"
-              min="0" 
+              min="0"
               max={duration}
               value={currentTime}
               onInput={handleProgressBar}

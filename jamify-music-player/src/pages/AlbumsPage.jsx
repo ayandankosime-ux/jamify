@@ -7,7 +7,15 @@ import { Link } from 'react-router';
 
 import './AlbumsPage.css';
 
-export function AlbumsPage({ currentIndex, setCurrentIndex, setAlbumPageIndex, musicArray }) {
+export function AlbumsPage({
+  currentIndex,
+  setCurrentIndex,
+  setAlbumPageIndex,
+  musicArray,
+  setIsPlaying,
+  isPlaying
+
+}) {
   const [searchItem, setSearchItem] = useState('');
 
   const [filteredAlbums, setFilteredAlbums] = useState(allAlbums);
@@ -62,7 +70,7 @@ export function AlbumsPage({ currentIndex, setCurrentIndex, setAlbumPageIndex, m
                   key={album.albumId}
                   onClick={handleClick}
                 >
-                  
+
                   <Link to='/album-details' className='link'>
                     <img className="album-cover cover-1" src={album.coverArt} />
                     <div className="album-info">
@@ -83,6 +91,8 @@ export function AlbumsPage({ currentIndex, setCurrentIndex, setAlbumPageIndex, m
           setCurrentIndex={setCurrentIndex}
           currentIndex={currentIndex}
           musicArray={musicArray}
+          setIsPlaying={setIsPlaying}
+          isPlaying={isPlaying}
         />
 
       </div >

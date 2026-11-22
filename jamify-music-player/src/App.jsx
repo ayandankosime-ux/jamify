@@ -12,10 +12,12 @@ import './App.css';
 import { allTracks } from './data/music';
 
 function App() {
+  const [isPlaying, setIsPlaying] = useState(false);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [artistPageIndex, setArtistPageIndex] = useState(0);
   const [albumPageIndex, setAlbumPageIndex] = useState(0);
   const [musicArray, setMusicArray] = useState(allTracks);
+  const [currentVolume, setCurrentVolume] = useState(100);
 
   return (
     <>
@@ -25,11 +27,15 @@ function App() {
             path='/'
             element={
               <LibraryPage
-              setCurrentIndex={setCurrentIndex}
-              currentIndex={currentIndex}
-              musicArray={musicArray}
-              setMusicArray={setMusicArray}
-              setAlbumPageIndex={setAlbumPageIndex}
+                setCurrentIndex={setCurrentIndex}
+                currentIndex={currentIndex}
+                musicArray={musicArray}
+                setMusicArray={setMusicArray}
+                setAlbumPageIndex={setAlbumPageIndex}
+                setIsPlaying={setIsPlaying}
+                isPlaying={isPlaying} 
+                setCurrentVolume={setCurrentVolume}
+                currentVolume={currentVolume}
               />
             }
           />
@@ -38,10 +44,12 @@ function App() {
             path='/albums'
             element={
               <AlbumsPage
-              setCurrentIndex={setCurrentIndex}
-              currentIndex={currentIndex}
-              setAlbumPageIndex={setAlbumPageIndex}
-              musicArray={musicArray}
+                setCurrentIndex={setCurrentIndex}
+                currentIndex={currentIndex}
+                setAlbumPageIndex={setAlbumPageIndex}
+                musicArray={musicArray}
+                setIsPlaying={setIsPlaying}
+                isPlaying={isPlaying}
               />
             }
           />
@@ -50,11 +58,13 @@ function App() {
             path='/artists'
             element={
               <ArtistsPage
-              setCurrentIndex={setCurrentIndex}
-              currentIndex={currentIndex}
-              setArtistPageIndex={setArtistPageIndex}
-              artistPageIndex={artistPageIndex}
-              musicArray={musicArray}
+                setCurrentIndex={setCurrentIndex}
+                currentIndex={currentIndex}
+                setArtistPageIndex={setArtistPageIndex}
+                artistPageIndex={artistPageIndex}
+                musicArray={musicArray}
+                setIsPlaying={setIsPlaying}
+                isPlaying={isPlaying}
               />
             }
           />
@@ -63,10 +73,14 @@ function App() {
             path='/liked-songs'
             element={
               <LikedSongsPage
-              setCurrentIndex={setCurrentIndex}
-              currentIndex={currentIndex}
-              setMusicArray={setMusicArray}
-              musicArray={musicArray}
+                setCurrentIndex={setCurrentIndex}
+                currentIndex={currentIndex}
+                setMusicArray={setMusicArray}
+                musicArray={musicArray}
+                setIsPlaying={setIsPlaying}
+                isPlaying={isPlaying}
+                setCurrentVolume={setCurrentVolume}
+                currentVolume={currentVolume}
               />
             }
           />
@@ -75,8 +89,8 @@ function App() {
             path='/local-files'
             element={
               <LocalFilesPage
-              setCurrentIndex={setCurrentIndex}
-              currentIndex={currentIndex}
+                setCurrentIndex={setCurrentIndex}
+                currentIndex={currentIndex}
               />
             }
           />
@@ -85,8 +99,8 @@ function App() {
             path='/new-playlists'
             element={
               <NewPlaylistsPage
-              setCurrentIndex={setCurrentIndex}
-              currentIndex={currentIndex}
+                setCurrentIndex={setCurrentIndex}
+                currentIndex={currentIndex}
               />
             }
           />
@@ -95,12 +109,14 @@ function App() {
             path='/artist-details'
             element={
               <ArtistsDetailPage
-              setCurrentIndex={setCurrentIndex}
-              currentIndex={currentIndex}
-              artistPageIndex={artistPageIndex}
-              setAlbumPageIndex={setAlbumPageIndex}
-              musicArray={musicArray}
-              setMusicArray={setMusicArray}
+                setCurrentIndex={setCurrentIndex}
+                currentIndex={currentIndex}
+                artistPageIndex={artistPageIndex}
+                setAlbumPageIndex={setAlbumPageIndex}
+                musicArray={musicArray}
+                setMusicArray={setMusicArray}
+                setIsPlaying={setIsPlaying}
+                isPlaying={isPlaying}
               />
             }
           />
@@ -109,11 +125,14 @@ function App() {
             path='/album-details'
             element={
               <AlbumsDetailPage
-              setCurrentIndex={setCurrentIndex}
-              currentIndex={currentIndex}
-              albumPageIndex={albumPageIndex}
-              setMusicArray={setMusicArray}
-              musicArray={musicArray}
+                setCurrentIndex={setCurrentIndex}
+                currentIndex={currentIndex}
+                albumPageIndex={albumPageIndex}
+                setMusicArray={setMusicArray}
+                musicArray={musicArray}
+                setIsPlaying={setIsPlaying}
+                isPlaying={isPlaying}
+                setArtistPageIndex={setArtistPageIndex}
               />
             }
           />

@@ -6,7 +6,14 @@ import { Link } from 'react-router';
 import './ArtistsPage.css';
 
 
-export function ArtistsPage({ currentIndex, setCurrentIndex, setArtistPageIndex, musicArray }) {
+export function ArtistsPage({
+  currentIndex,
+  setCurrentIndex,
+  setArtistPageIndex,
+  musicArray,
+  setIsPlaying,
+  isPlaying
+}) {
   const [searchItem, setSearchItem] = useState('');
   const [filteredArtist, setFilteredArtist] = useState(musicLibrary);
 
@@ -72,6 +79,8 @@ export function ArtistsPage({ currentIndex, setCurrentIndex, setArtistPageIndex,
           setCurrentIndex={setCurrentIndex}
           currentIndex={currentIndex}
           musicArray={musicArray}
+          setIsPlaying={setIsPlaying}
+          isPlaying={isPlaying}
         />
 
       </div>

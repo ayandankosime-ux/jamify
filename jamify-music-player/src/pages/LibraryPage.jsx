@@ -10,7 +10,11 @@ export function LibraryPage({
   setCurrentIndex,
   musicArray,
   setMusicArray,
-  setAlbumPageIndex
+  setAlbumPageIndex,
+  setIsPlaying,
+  isPlaying, 
+  setCurrentVolume,
+  currentVolume
 
 }) {
   const [searchItem, setSearchItem] = useState('');
@@ -97,6 +101,7 @@ export function LibraryPage({
 
                     setCurrentIndex(originalIndex);
                     setMusicArray(allTracks);
+                    setIsPlaying(true);
                   }
 
                   function handleLikeButtonClick() {
@@ -150,6 +155,10 @@ export function LibraryPage({
           setCurrentIndex={setCurrentIndex}
           currentIndex={currentIndex}
           musicArray={musicArray}
+          setIsPlaying={setIsPlaying}
+          isPlaying={isPlaying}
+          setCurrentVolume={setCurrentVolume}
+          currentVolume={currentVolume}
         />
 
       </div>
