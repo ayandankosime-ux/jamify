@@ -67,8 +67,8 @@ export function LibraryPage({
               }
 
               return (
-                <Link to='/album-details' className='link'>
-                  <div className='card card-2' key={album.albumId} onClick={handleAlbumClick}>
+                <Link to='/album-details' className='link' key={album.albumId}>
+                  <div className='card card-1'  onClick={handleAlbumClick}>
                     <span className="time-tag">Album</span>
                     <div className="card-info">
                       <h3>{album.albumTitle}</h3>

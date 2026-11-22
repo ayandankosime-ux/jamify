@@ -1,6 +1,6 @@
 import { BottomPlaybar } from "../../components/BottomPlaybar";
 import { Sidebar } from "../../components/Sidebar";
-import { allAlbums } from "../../data/music";
+import { allAlbums, musicLibrary } from "../../data/music";
 import { Link } from "react-router";
 import './AlbumsDetailPage.css';
 
@@ -42,8 +42,10 @@ export function AlbumsDetailPage({
     setMusicArray(tracks);
   }
 
-  function handleArtistPageUpdate() {
-    setArtistPageIndex()
+  function handleArtistDetailsPageUpdate() {
+    const originalIndex = musicLibrary.findIndex((a) => a.artist === album.artist);
+
+    setArtistPageIndex(originalIndex);
   }
 
   return (
@@ -60,7 +62,7 @@ export function AlbumsDetailPage({
             <h1>{album.albumTitle}</h1>
             <div className="album-metadata">
               <Link to='/artist-details' className="link">
-                <span className="artist-link" onClick={handleArtistPageUpdate}>
+                <span className="artist-link" onClick={handleArtistDetailsPageUpdate}>
                   {album.artist}
                 </span>
               </Link>
