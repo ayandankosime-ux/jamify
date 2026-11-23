@@ -31,12 +31,11 @@ export function AlbumsDetailPage({
   }));
 
   function handleArrayChangeOnClick() {
-
-    if (isPlaying === true) {
-      setIsPlaying(false);
+    if (isPlaying === false) {
+      setIsPlaying(true);
 
     } else {
-      setIsPlaying(true);
+      setIsPlaying(false);
 
     }
     setMusicArray(tracks);
@@ -70,13 +69,13 @@ export function AlbumsDetailPage({
               <span className="dot">•</span>
               <span className="release-year">{album.year}</span>
               <span className="dot">•</span>
-              <span className="track-count">{album.tracks.length} songs, 8 min 20 sec</span>
+              <span className="track-count">{album.tracks.length} {album.tracks.length === 1 ? 'song' : 'songs'}, 8 min 20 sec</span>
             </div>
           </div>
         </section>
 
         <section className="album-actions-bar">
-          <button className="play-album-btn" onClick={handleArrayChangeOnClick}>&#9654; Play</button>
+        <button className="play-album-btn" onClick={handleArrayChangeOnClick}>&#9654; {isPlaying === false ? 'Play' : 'Pause'}</button>
           <button className="favorite-album-btn" title="Save to Liked">❤️</button>
         </section>
 

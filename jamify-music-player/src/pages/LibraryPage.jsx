@@ -12,13 +12,15 @@ export function LibraryPage({
   setMusicArray,
   setAlbumPageIndex,
   setIsPlaying,
-  isPlaying, 
+  isPlaying,
   setCurrentVolume,
   currentVolume
 
 }) {
   const [searchItem, setSearchItem] = useState('');
   const [filteredTracks, setFilteredTracks] = useState(allTracks);
+
+
 
   const handleSearchInput = (e) => {
     const searchTerm = e.target.value.toLowerCase();
@@ -31,6 +33,8 @@ export function LibraryPage({
 
     setFilteredTracks(filteredList);
   }
+
+
 
 
   return (
@@ -67,15 +71,17 @@ export function LibraryPage({
               }
 
               return (
-                <Link to='/album-details' className='link' key={album.albumId}>
-                  <div className='card card-1'  onClick={handleAlbumClick}>
-                    <span className="time-tag">Album</span>
-                    <div className="card-info">
-                      <h3>{album.albumTitle}</h3>
-                      <p>{album.artist}</p>
+                <>
+                  <Link to='/album-details' className='link' key={album.albumId}>
+                    <div className='card card-1' onClick={handleAlbumClick}>
+                      <span className="time-tag">Album</span>
+                      <div className="card-info">
+                        <h3>{album.albumTitle}</h3>
+                        <p>{album.artist}</p>
+                      </div>
                     </div>
-                  </div>
-                </Link>
+                  </Link>
+                </>
 
               );
             })}
@@ -96,6 +102,7 @@ export function LibraryPage({
               <tbody>
 
                 {filteredTracks.map((track, index) => {
+
                   function handleClick() {
                     const originalIndex = allTracks.findIndex((t) => t.trackId === track.trackId);
 
@@ -115,33 +122,36 @@ export function LibraryPage({
                   }
 
                   return (
-                    <tr
-                      className="song-row"
-                      data-src={track.audio}
-                      key={track.trackId}
-                      onClick={handleClick}
-                    >
 
-                      <td>{index + 1}</td>
-                      <td className="track-details">
-                        <img className="thumb" src={track.coverArt} />
-                        <div>
-                          <p className="title">{track.title}</p>
-                          <p className="artist">{track.artist}</p>
-                        </div>
-                      </td>
-                      <td>{track.album}</td>
-                      <td>4:30</td>
-                      <td>
-                        <button
-                          className="like-btn"
-                          title="Remove from Liked"
-                          onClick={handleLikeButtonClick}
-                        >
-                          ❤️
-                        </button>
-                      </td>
-                    </tr>
+                    <>
+                      <tr
+                        className="song-row"
+                        data-src={track.audio}
+                        key={track.trackId}
+                        onClick={handleClick}
+                      >
+
+                        <td>{index + 1}</td>
+                        <td className="track-details">
+                          <img className="thumb" src={track.coverArt} />
+                          <div>
+                            <p className="title">{track.title}</p>
+                            <p className="artist">{track.artist}</p>
+                          </div>
+                        </td>
+                        <td>{track.album}</td>
+                        <td>4:30</td>
+                        <td>
+                          <button
+                            className="like-btn"
+                            title="Remove from Liked"
+                            onClick={handleLikeButtonClick}
+                          >
+                            ❤️
+                          </button>
+                        </td>
+                      </tr>
+                    </>
                   )
                 })}
 

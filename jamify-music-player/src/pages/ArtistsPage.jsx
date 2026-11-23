@@ -27,6 +27,8 @@ export function ArtistsPage({
     console.log(searchTerm);
   }
 
+  
+
   return (
     <>
       <div className="app-container">
@@ -57,13 +59,22 @@ export function ArtistsPage({
                 setArtistPageIndex(index);
               }
 
+              const tracks = artist.albums.flatMap(album => album.tracks);
+              console.log(tracks);
+
               return (
-                <div className="artist-card" data-artist="Moses Sumney" key={artist.artistId} onClick={handleClick}>
+                <div
+                  className="artist-card"
+                  data-artist="Moses Sumney"
+                  key={artist.artistId}
+                  onClick={handleClick}
+                >
+
                   <Link to='/artist-details' className='link'>
-                    <img className="artist-avatar avatar-1" src={artist.artistImage} />
+                    <img className="artist-avatar" src={artist.artistImage} />
                     <div className="artist-info">
                       <h3 className="artist-name">{artist.artist}</h3>
-                      <span className="artist-meta">{artist.albums.length} Album • { } Tracks</span>
+                      <span className="artist-meta">{artist.albums.length} Album • {tracks.length } {tracks.length === 1 ? 'Track' : 'Tracks'}</span>
                     </div>
                   </Link>
 
