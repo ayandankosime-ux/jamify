@@ -2,6 +2,7 @@ import { Sidebar } from '../components/Sidebar';
 import { useState } from 'react';
 import { allAlbums, allTracks } from '../data/music';
 import { Link } from 'react-router';
+import formatTime from '../utils/formatTime';
 
 
 export function LibraryPage({
@@ -134,7 +135,7 @@ export function LibraryPage({
                           </div>
                         </td>
                         <td>{track.album}</td>
-                        <td>4:30</td>
+                        <td>{formatTime(track.duration)}</td>
                         <td>
                           <button
                             className="like-btn"

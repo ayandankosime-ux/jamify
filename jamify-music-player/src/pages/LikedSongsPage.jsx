@@ -1,5 +1,6 @@
 import { Sidebar } from '../components/Sidebar';
 import { allTracks } from '../data/music';
+import formatTime from '../utils/formatTime';
 import './LikedSongsPage.css'
 
 export function LikedSongsPage({
@@ -75,7 +76,7 @@ export function LikedSongsPage({
                         </div>
                       </td>
                       <td>{track.album}</td>
-                      <td>4:30</td>
+                      <td>{formatTime(track.duration)}</td>
                       <td>
                         <button className="remove-like-btn" title="Remove from Liked" onClick={handleLikeButtonClick}>❤️</button>
                       </td>

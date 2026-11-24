@@ -25,7 +25,7 @@ function App() {
         <Routes>
           <Route
             path='/'
-            element={
+            element={ 
               <LibraryPage
                 setCurrentIndex={setCurrentIndex}
                 currentIndex={currentIndex}

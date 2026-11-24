@@ -1,3 +1,5 @@
+import getDuration from "../utils/getduration";
+
 export const musicLibrary = [{
   artist: 'Rapsody',
   artistImage: 'images/image-artist-1.jpeg',
@@ -127,17 +129,19 @@ export const musicLibrary = [{
 ]
 
 
-export const allTracks = musicLibrary.flatMap((artist) => {
-  return (
-    artist.albums.flatMap(album => album.tracks.map(track => ({
-      ...track,
-      artist: artist.artist,
-      coverArt: album.coverArt,
-      album: album.albumTitle
-    })))
-
-  )
-});
+export const allTracks = await Promise.all(
+  musicLibrary.flatMap((artist) => {
+    return (
+      artist.albums.flatMap(album => album.tracks.map(async (track) => ({
+        ...track,
+        artist: artist.artist,
+        coverArt: album.coverArt,
+        album: album.albumTitle,
+        duration: await getDuration(track.audio),
+      })))
+    )
+  })
+);
 
 export const allAlbums = musicLibrary.flatMap((artist) => {
   return (

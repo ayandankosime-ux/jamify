@@ -1,14 +1,13 @@
 import { Sidebar } from "../../components/Sidebar";
 import { allAlbums, musicLibrary } from "../../data/music";
 import { Link } from "react-router";
-import './AlbumsDetailPage.css';
 import formatTime from "../../utils/formatTime";
+import './AlbumsDetailPage.css';
 
 export function AlbumsDetailPage({
   setCurrentIndex,
   albumPageIndex,
   setMusicArray,
-  isPlaying,
   setIsPlaying,
   setArtistPageIndex
 
@@ -31,13 +30,15 @@ export function AlbumsDetailPage({
   function handleArrayChangeOnClick() {
     setMusicArray(tracks);
 
-    if (isPlaying === false) {
+    setCurrentIndex();
+
+    /*if (isPlaying === false) {
       setIsPlaying(true);
 
     } else {
       setIsPlaying(false);
 
-    }
+    }*/
   }
 
   function handleArtistDetailsPageUpdate() {
@@ -74,7 +75,7 @@ export function AlbumsDetailPage({
         </section>
 
         <section className="album-actions-bar">
-          <button className="play-album-btn" onClick={handleArrayChangeOnClick}>&#9654; {isPlaying === false ? 'Play' : 'Pause'}</button>
+          <button className="play-album-btn" onClick={handleArrayChangeOnClick}>&#9654;</button>
           <button className="favorite-album-btn" title="Save to Liked">❤️</button>
         </section>
 
@@ -84,7 +85,6 @@ export function AlbumsDetailPage({
               <tr>
                 <th>#</th>
                 <th>Title</th>
-                <th>Plays</th>
                 <th>Time</th>
               </tr>
             </thead>
@@ -115,8 +115,6 @@ export function AlbumsDetailPage({
                         <p className="artist">{track.artist}</p>
                       </div>
                     </td>
-                    <td>1,240,500</td>
-                    <td></td>
                     <td>{formatTime(track.audio)}</td>
                   </tr>
 

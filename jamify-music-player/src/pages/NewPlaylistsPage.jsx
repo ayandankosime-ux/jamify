@@ -1,7 +1,11 @@
 import { Sidebar } from '../components/Sidebar';
+import { allTracks } from '../data/music';
+import formatTime from '../utils/formatTime';
 import './NewPlaylistsPage.css'
 
 export function NewPlaylistsPage() {
+  
+
   return (
     <>
       <div className="app-container">
@@ -54,19 +58,19 @@ export function NewPlaylistsPage() {
               </thead>
               <tbody>
 
-                {songs.map((song, index) => {
+                {allTracks.map((track, index) => {
                   return (
                     <tr className="song-row">
                       <td>0{index + 1}</td>
                       <td className="track-details">
-                        <img className="thumb cover-1" src={song.image}/>
+                        <img className="thumb cover-1" src={track.coverArt}/>
                         <div>
-                          <p className="title">{song.title}</p>
-                          <p className="artist">{song.artist}</p>
+                          <p className="title">{track.title}</p>
+                          <p className="artist">{track.artist}</p>
                         </div>
                       </td>
-                      <td>{song.album}</td>
-                      <td>4:30</td>
+                      <td>{track.album}</td>
+                      <td>{formatTime(track.duration)}</td>
                       <td><button className="add-track-btn">+ Add</button></td>
                     </tr>
                   )

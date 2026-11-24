@@ -2,6 +2,7 @@ import { Link } from "react-router";
 import { Sidebar } from "../../components/Sidebar";
 import { allAlbums, allTracks, musicLibrary } from "../../data/music";
 import './ArtistsDetailPage.css';
+import formatTime from "../../utils/formatTime";
 
 
 export function ArtistsDetailPage({ 
@@ -35,7 +36,6 @@ export function ArtistsDetailPage({
             <h1>{artist.artist}</h1>
             <div className="artist-actions">
               <button className="play-artist-btn">&#9654; Play</button>
-              <button className="follow-btn">Follow</button>
             </div>
           </div>
         </section>
@@ -48,7 +48,6 @@ export function ArtistsDetailPage({
                 <th>#</th>
                 <th>Title</th>
                 <th>Album</th>
-                <th>Plays</th>
                 <th>Time</th>
               </tr>
             </thead>
@@ -61,8 +60,6 @@ export function ArtistsDetailPage({
                   setIsPlaying(true);
                   handleArrayChangeOnClick();
                 }
-
-                console.log(track.title, index, track.trackId,);
 
                 return (
                   <tr
@@ -79,8 +76,7 @@ export function ArtistsDetailPage({
                       </div>
                     </td>
                     <td>{track.album}</td>
-                    <td>1,240,500</td>
-                    <td>4:30</td>
+                    <td>{formatTime(track.duration)}</td>
                   </tr>
                 )
               })}
