@@ -1,10 +1,9 @@
 import { Header } from '../components/Header';
-import { BottomPlaybar } from '../components/BottomPlaybar';
 import { Sidebar } from '../components/Sidebar';
 import './LocalFilesPage.css'
 import { allTracks } from '../data/music';
 
-export function LocalFilesPage({ currentIndex, setCurrentIndex }) {
+export function LocalFilesPage() {
   return (
     <>
       <div className="app-container">
@@ -67,11 +66,6 @@ export function LocalFilesPage({ currentIndex, setCurrentIndex }) {
           </section>
 
         </main>
-
-        <BottomPlaybar
-          setCurrentIndex={setCurrentIndex}
-          currentIndex={currentIndex}
-        />
 
       </div>
     </>

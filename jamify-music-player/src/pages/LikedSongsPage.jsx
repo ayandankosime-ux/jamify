@@ -1,15 +1,11 @@
-import { BottomPlaybar } from '../components/BottomPlaybar';
 import { Sidebar } from '../components/Sidebar';
 import { allTracks } from '../data/music';
 import './LikedSongsPage.css'
 
-export function LikedSongsPage({ 
-  currentIndex, 
-  setCurrentIndex, 
-  musicArray, 
+export function LikedSongsPage({
+  setCurrentIndex,
   setMusicArray, 
-  setIsPlaying, 
-  isPlaying 
+  setIsPlaying
 }) {
   const likedSongs = allTracks.filter((song) => song.isLiked === true);
 
@@ -92,15 +88,6 @@ export function LikedSongsPage({
           </section>
 
         </main>
-
-        <BottomPlaybar
-          setCurrentIndex={setCurrentIndex}
-          currentIndex={currentIndex}
-          musicArray={musicArray}
-          setIsPlaying={setIsPlaying}
-          isPlaying={isPlaying}
-        />
-
       </div>
     </>
   )

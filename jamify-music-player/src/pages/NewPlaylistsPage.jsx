@@ -1,8 +1,7 @@
-import { BottomPlaybar } from '../components/BottomPlaybar';
 import { Sidebar } from '../components/Sidebar';
 import './NewPlaylistsPage.css'
 
-export function NewPlaylistsPage({ playerTrackId, setPlayerTrackId }) {
+export function NewPlaylistsPage() {
   return (
     <>
       <div className="app-container">
@@ -78,11 +77,6 @@ export function NewPlaylistsPage({ playerTrackId, setPlayerTrackId }) {
           </section>
 
         </main>
-
-        <BottomPlaybar
-          playerTrackId={playerTrackId}
-          setPlayerTrackId={setPlayerTrackId}
-        />
 
       </div>
     </>

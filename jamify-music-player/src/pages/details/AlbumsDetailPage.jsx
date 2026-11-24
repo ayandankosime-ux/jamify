@@ -1,17 +1,15 @@
-import { BottomPlaybar } from "../../components/BottomPlaybar";
 import { Sidebar } from "../../components/Sidebar";
 import { allAlbums, musicLibrary } from "../../data/music";
 import { Link } from "react-router";
 import './AlbumsDetailPage.css';
+import formatTime from "../../utils/formatTime";
 
 export function AlbumsDetailPage({
-  currentIndex,
   setCurrentIndex,
   albumPageIndex,
-  musicArray,
   setMusicArray,
   isPlaying,
-  setIsPlaying, 
+  setIsPlaying,
   setArtistPageIndex
 
 }) {
@@ -31,6 +29,8 @@ export function AlbumsDetailPage({
   }));
 
   function handleArrayChangeOnClick() {
+    setMusicArray(tracks);
+
     if (isPlaying === false) {
       setIsPlaying(true);
 
@@ -38,7 +38,6 @@ export function AlbumsDetailPage({
       setIsPlaying(false);
 
     }
-    setMusicArray(tracks);
   }
 
   function handleArtistDetailsPageUpdate() {
@@ -75,7 +74,7 @@ export function AlbumsDetailPage({
         </section>
 
         <section className="album-actions-bar">
-        <button className="play-album-btn" onClick={handleArrayChangeOnClick}>&#9654; {isPlaying === false ? 'Play' : 'Pause'}</button>
+          <button className="play-album-btn" onClick={handleArrayChangeOnClick}>&#9654; {isPlaying === false ? 'Play' : 'Pause'}</button>
           <button className="favorite-album-btn" title="Save to Liked">❤️</button>
         </section>
 
@@ -96,7 +95,6 @@ export function AlbumsDetailPage({
 
                   setCurrentIndex(originalIndex);
                   setIsPlaying(true);
-                  handleArrayChangeOnClick();
                 }
 
                 return (
@@ -118,8 +116,10 @@ export function AlbumsDetailPage({
                       </div>
                     </td>
                     <td>1,240,500</td>
-                    <td>4:30</td>
+                    <td></td>
+                    <td>{formatTime(track.audio)}</td>
                   </tr>
+
                 )
               })}
             </tbody>
@@ -127,14 +127,6 @@ export function AlbumsDetailPage({
         </section>
 
       </main>
-
-      <BottomPlaybar
-        setCurrentIndex={setCurrentIndex}
-        currentIndex={currentIndex}
-        musicArray={musicArray}
-        setIsPlaying={setIsPlaying}
-        isPlaying={isPlaying}
-      />
 
     </div >
   )

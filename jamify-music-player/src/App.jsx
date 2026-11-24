@@ -10,6 +10,7 @@ import { AlbumsDetailPage } from './pages/details/AlbumsDetailPage';
 import { useState } from 'react';
 import './App.css';
 import { allTracks } from './data/music';
+import { BottomPlaybar } from './components/BottomPlaybar';
 
 function App() {
   const [isPlaying, setIsPlaying] = useState(false);
@@ -17,7 +18,6 @@ function App() {
   const [artistPageIndex, setArtistPageIndex] = useState(0);
   const [albumPageIndex, setAlbumPageIndex] = useState(0);
   const [musicArray, setMusicArray] = useState(allTracks);
-  const [currentVolume, setCurrentVolume] = useState(100);
 
   return (
     <>
@@ -33,9 +33,7 @@ function App() {
                 setMusicArray={setMusicArray}
                 setAlbumPageIndex={setAlbumPageIndex}
                 setIsPlaying={setIsPlaying}
-                isPlaying={isPlaying} 
-                setCurrentVolume={setCurrentVolume}
-                currentVolume={currentVolume}
+                isPlaying={isPlaying}
               />
             }
           />
@@ -79,8 +77,6 @@ function App() {
                 musicArray={musicArray}
                 setIsPlaying={setIsPlaying}
                 isPlaying={isPlaying}
-                setCurrentVolume={setCurrentVolume}
-                currentVolume={currentVolume}
               />
             }
           />
@@ -139,6 +135,14 @@ function App() {
 
         </Routes>
       </BrowserRouter>
+
+      <BottomPlaybar
+        setCurrentIndex={setCurrentIndex}
+        currentIndex={currentIndex}
+        musicArray={musicArray}
+        setIsPlaying={setIsPlaying}
+        isPlaying={isPlaying}
+      />
     </>
   )
 }

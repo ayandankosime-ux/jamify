@@ -1,18 +1,14 @@
 import { Link } from "react-router";
-import { BottomPlaybar } from "../../components/BottomPlaybar";
 import { Sidebar } from "../../components/Sidebar";
 import { allAlbums, allTracks, musicLibrary } from "../../data/music";
 import './ArtistsDetailPage.css';
 
 
 export function ArtistsDetailPage({ 
-  currentIndex, 
   setCurrentIndex, 
   artistPageIndex, 
-  setAlbumPageIndex, 
-  musicArray, 
+  setAlbumPageIndex,
   setMusicArray,
-  isPlaying,
   setIsPlaying
 
 }) {
@@ -121,14 +117,6 @@ export function ArtistsDetailPage({
         </section>
 
       </main>
-
-      <BottomPlaybar
-        setCurrentIndex={setCurrentIndex}
-        currentIndex={currentIndex}
-        musicArray={musicArray}
-        setIsPlaying={setIsPlaying}
-        isPlaying={isPlaying}
-      />
     </div>
   )
 }

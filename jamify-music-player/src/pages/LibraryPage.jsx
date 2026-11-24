@@ -1,4 +1,3 @@
-import { BottomPlaybar } from '../components/BottomPlaybar';
 import { Sidebar } from '../components/Sidebar';
 import { useState } from 'react';
 import { allAlbums, allTracks } from '../data/music';
@@ -6,15 +5,10 @@ import { Link } from 'react-router';
 
 
 export function LibraryPage({
-  currentIndex,
   setCurrentIndex,
-  musicArray,
   setMusicArray,
   setAlbumPageIndex,
-  setIsPlaying,
-  isPlaying,
-  setCurrentVolume,
-  currentVolume
+  setIsPlaying
 
 }) {
   const [searchItem, setSearchItem] = useState('');
@@ -160,16 +154,6 @@ export function LibraryPage({
           </section>
 
         </main>
-
-        <BottomPlaybar
-          setCurrentIndex={setCurrentIndex}
-          currentIndex={currentIndex}
-          musicArray={musicArray}
-          setIsPlaying={setIsPlaying}
-          isPlaying={isPlaying}
-          setCurrentVolume={setCurrentVolume}
-          currentVolume={currentVolume}
-        />
 
       </div>
     </>
