@@ -14,22 +14,30 @@ export function LibraryPage({
 }) {
   const [searchItem, setSearchItem] = useState('');
   const [filteredTracks, setFilteredTracks] = useState(allTracks);
-
-
+  const [filteredAlbums, setFilteredAlbums] = useState(allAlbums);
 
   const handleSearchInput = (e) => {
     const searchTerm = e.target.value.toLowerCase();
     setSearchItem(searchTerm);
 
-    const filteredList = allTracks.filter((track) => track.album.toLowerCase().includes(searchTerm)
+    const filteredTrackList = allTracks.filter((track) =>
+      track.album.toLowerCase().includes(searchTerm)
       || track.artist.toLowerCase().includes(searchTerm)
       || track.title.toLowerCase().includes(searchTerm)
     );
 
-    setFilteredTracks(filteredList);
+    const filteredAlbumsList = allAlbums.filter((album) =>
+      album.albumTitle.toLowerCase().includes(searchTerm)
+      || album.artist.toLowerCase().includes(searchTerm)
+    );
+
+    setFilteredTracks(filteredTrackList);
+    setFilteredAlbums(filteredAlbumsList);
+
+    console.log(filteredAlbums);
   }
 
-
+  console.log()
 
 
   return (
@@ -58,7 +66,7 @@ export function LibraryPage({
 
           <section className="collection-grid">
 
-            {allAlbums.map((album) => {
+            {filteredAlbums.map((album) => {
               const originalAlbumIndex = allAlbums.findIndex(a => a.albumId === album.albumId);
 
               function handleAlbumClick() {
@@ -67,14 +75,18 @@ export function LibraryPage({
 
               return (
                 <>
-                  <Link to='/album-details' className='link' key={album.albumId}>
-                    <div className='card card-1' onClick={handleAlbumClick}>
-                      <span className="time-tag">Album</span>
-                      <div className="card-info">
-                        <h3>{album.albumTitle}</h3>
-                        <p>{album.artist}</p>
+                  <Link to='/album-details' className='card-link link' key={album.albumId}>
+                    <div className='card' onClick={handleAlbumClick}>
+                      <img className='background-image' src={album.coverArt} />
+                      <div className="card-details">
+                        <span className="time-tag">Album</span>
+                        <div className="card-info">
+                          <h3>{album.albumTitle}</h3>
+                          <p>{album.artist}</p>
+                        </div>
                       </div>
                     </div>
+
                   </Link>
                 </>
 
@@ -117,7 +129,6 @@ export function LibraryPage({
                   }
 
                   return (
-
                     <>
                       <tr
                         className="song-row"
@@ -141,6 +152,7 @@ export function LibraryPage({
                             className="like-btn"
                             title="Remove from Liked"
                             onClick={handleLikeButtonClick}
+                            title="Add to Liked"
                           >
                             ❤️
                           </button>
