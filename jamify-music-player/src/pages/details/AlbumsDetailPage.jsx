@@ -1,7 +1,7 @@
 import { Sidebar } from "../../components/Sidebar";
-import { allAlbums, musicLibrary } from "../../data/music";
-import { Link } from "react-router";
+import { allAlbums, allTracks, musicLibrary } from "../../data/music";
 import formatTime from "../../utils/formatTime";
+import { Link } from "react-router";
 import './AlbumsDetailPage.css';
 
 export function AlbumsDetailPage({
@@ -12,33 +12,38 @@ export function AlbumsDetailPage({
   setArtistPageIndex
 
 }) {
-  /*const artist = allAlbums[albumPageIndex];
-  const album = artist.albums[0];
-  const allTracks = album.tracks.map((track) => ({
-    ...track,
-    artist: artist.artist,
-    coverArt: artist.albums[0].coverArt
-  }))*/
 
   const album = allAlbums[albumPageIndex];
-  const tracks = album.tracks.map(track => ({
+  /*const tracks = album.tracks.map(track => ({
     ...track,
     artist: album.artist,
     coverArt: album.coverArt
-  }));
+  }));*/
+
+  const tracks = album.tracks.flatMap(track => (
+    allTracks.filter(t => t.trackId === track.trackId)
+  ))
+
+  console.log(tracks);
+
+  const totalDuration = tracks.map(track => track.duration).reduce((acc, duration) => acc + duration);
+
+
+
+
+  console.log(totalDuration);
+
+  function formatTotalDuration(seconds) {
+    const min = Math.floor(seconds / 60);
+    const sec = Math.floor(seconds % 60);
+
+    return `${min} min, ${sec} sec`
+  }
 
   function handleArrayChangeOnClick() {
     setMusicArray(tracks);
-
-    setCurrentIndex();
-
-    /*if (isPlaying === false) {
-      setIsPlaying(true);
-
-    } else {
-      setIsPlaying(false);
-
-    }*/
+    setCurrentIndex(0);
+    setIsPlaying(true);
   }
 
   function handleArtistDetailsPageUpdate() {
@@ -55,7 +60,7 @@ export function AlbumsDetailPage({
       <main className="main-content">
 
         <section className="album-hero">
-          <img className="album-hero-cover cover-1" src={album.coverArt} />
+          <img className="album-hero-cover" src={album.coverArt} />
           <div className="album-hero-details">
             <span className="album-type">ALBUM</span>
             <h1>{album.albumTitle}</h1>
@@ -69,7 +74,7 @@ export function AlbumsDetailPage({
               <span className="dot">•</span>
               <span className="release-year">{album.year}</span>
               <span className="dot">•</span>
-              <span className="track-count">{album.tracks.length} {album.tracks.length === 1 ? 'song' : 'songs'}, 8 min 20 sec</span>
+              <span className="track-count">{album.tracks.length} {album.tracks.length === 1 ? 'song' : 'songs'}, {formatTotalDuration(totalDuration)}</span>
             </div>
           </div>
         </section>
@@ -91,11 +96,12 @@ export function AlbumsDetailPage({
             <tbody>
               {tracks.map((track, index) => {
                 function handleClick() {
-                  const originalIndex = tracks.findIndex((t) => t.trackId === track.trackId);
-
-                  setCurrentIndex(originalIndex);
+                  setCurrentIndex(index);
                   setIsPlaying(true);
+                  setMusicArray(tracks);
                 }
+
+
 
                 return (
                   <tr
@@ -115,9 +121,8 @@ export function AlbumsDetailPage({
                         <p className="artist">{track.artist}</p>
                       </div>
                     </td>
-                    <td>{formatTime(track.audio)}</td>
+                    <td>{formatTime(track.duration)}</td>
                   </tr>
-
                 )
               })}
             </tbody>
