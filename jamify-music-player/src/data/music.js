@@ -137,7 +137,7 @@ export const allTracks = await Promise.all(
         artist: artist.artist,
         coverArt: album.coverArt,
         album: album.albumTitle,
-        duration: await getDuration(track.audio),
+        duration: await getDuration(track.audio)
       })))
     )
   })
@@ -152,3 +152,34 @@ export const allAlbums = musicLibrary.flatMap((artist) => {
     }))
   )
 });
+
+export const userPlaylists = [
+  {
+    playlistId: 'playlist-2',
+    playlistTitle: 'Dreamville & Friends',
+    description: 'Introspective bars and smooth hip-hop.',
+    coverArt: 'images/image-playlist-1.jpeg',
+    trackIds: ['track-1', 'track-2', 'track-7', 'track-8', 'track-4', 'track-20']
+  },
+  {
+    playlistId: 'playlist-3',
+    playlistTitle: 'Lo-Fi & Chill Beats',
+    description: 'Relaxing instrumental and jazz-hop vibes.',
+    coverArt: 'images/image-playlist-2.jpeg',
+    trackIds: ['track-9', 'track-15', 'track-6']
+  },
+  {
+    playlistId: 'playlist-4',
+    playlistTitle: 'Vibe & Confidence',
+    description: 'High-energy tracks to set the mood.',
+    coverArt: 'images/image-playlist-3.jpeg',
+    trackIds: ['track-1', 'track-3', 'track-6']
+  }
+];
+
+export const allPlaylists = userPlaylists.map((playlist) => ({
+  ...playlist,
+  tracks: playlist.trackIds
+    .map((id) => allTracks.find((track) => track.trackId === id))
+    .filter(Boolean)
+}));

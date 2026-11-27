@@ -1,5 +1,4 @@
 // import { Header } from '../components/Header';
-import { Sidebar } from '../components/Sidebar';
 import { allAlbums } from '../data/music';
 import { useState } from 'react';
 import { Link } from 'react-router';
@@ -25,58 +24,53 @@ export function AlbumsPage({ setAlbumPageIndex }) {
 
   return (
     <>
-      <div className="app-container">
+      <main className="main-content">
 
-        <Sidebar />
+        {/*<Header pageName='Albums' placeholder='Search albums...' />*/}
 
-        <main className="main-content">
+        <header className="top-header">
+          <h1>Albums</h1>
+          <div className="search-box">
+            <input
+              type="text"
+              id="searchInput"
+              value={searchItem}
+              placeholder="Search albums..."
+              onInput={handleSearchInput}
+            />
+          </div>
+        </header>
 
-          {/*<Header pageName='Albums' placeholder='Search albums...' />*/}
+        <section className="albums-grid">
 
-          <header className="top-header">
-            <h1>Albums</h1>
-            <div className="search-box">
-              <input
-                type="text"
-                id="searchInput"
-                value={searchItem}
-                placeholder="Search albums..."
-                onInput={handleSearchInput}
-              />
-            </div>
-          </header>
+          {filteredAlbums.map((album) => {
+            function handleClick() {
+              const originalIndex = allAlbums.findIndex(a => a.albumId === album.albumId);
 
-          <section className="albums-grid">
+              setAlbumPageIndex(originalIndex);
+            }
 
-            {filteredAlbums.map((album) => {
-              function handleClick() {
-                const originalIndex = allAlbums.findIndex(a => a.albumId === album.albumId);
+            return (
+              <div
+                className="album-card"
+                key={album.albumId}
+                onClick={handleClick}
+              >
 
-                setAlbumPageIndex(originalIndex);
-              }
+                <Link to='/album-details' className='link'>
+                  <img className="album-cover cover-1" src={album.coverArt} />
+                  <div className="album-info">
+                    <h3 className="album-title">{album.albumTitle}</h3>
+                    <p className="album-artist">{album.artist}</p>
+                    <span className="album-meta">{album.tracks.length} Tracks • {album.year}</span>
+                  </div>
+                </Link>
+              </div>
+            )
+          })}
 
-              return (
-                <div
-                  className="album-card"
-                  key={album.albumId}
-                  onClick={handleClick}
-                >
-
-                  <Link to='/album-details' className='link'>
-                    <img className="album-cover cover-1" src={album.coverArt} />
-                    <div className="album-info">
-                      <h3 className="album-title">{album.albumTitle}</h3>
-                      <p className="album-artist">{album.artist}</p>
-                      <span className="album-meta">{album.tracks.length} Tracks • {album.year}</span>
-                    </div>
-                  </Link>
-                </div>
-              )
-            })}
-
-          </section>
-        </main>
-      </div >
+        </section>
+      </main>
     </>
   )
 }

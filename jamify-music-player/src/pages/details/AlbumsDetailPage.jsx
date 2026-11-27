@@ -1,6 +1,7 @@
 import { Sidebar } from "../../components/Sidebar";
 import { allAlbums, allTracks, musicLibrary } from "../../data/music";
 import formatTime from "../../utils/formatTime";
+import formatTotalDuration from "../../utils/formatTotalDuration";
 import { Link } from "react-router";
 import './AlbumsDetailPage.css';
 
@@ -32,13 +33,6 @@ export function AlbumsDetailPage({
 
 
   console.log(totalDuration);
-
-  function formatTotalDuration(seconds) {
-    const min = Math.floor(seconds / 60);
-    const sec = Math.floor(seconds % 60);
-
-    return `${min} min, ${sec} sec`
-  }
 
   function handleArrayChangeOnClick() {
     setMusicArray(tracks);

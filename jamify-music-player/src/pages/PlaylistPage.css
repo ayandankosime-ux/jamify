@@ -1,0 +1,167 @@
+/* ==========================================
+   PLAYLIST DETAIL PAGE SPECIFIC STYLES
+   ========================================== */
+
+/* Playlist Hero Banner */
+.playlist-hero {
+  display: flex;
+  align-items: flex-end;
+  gap: 24px;
+  background: linear-gradient(135deg, #3b2667, #121212);
+  padding: 30px;
+  border-radius: 12px;
+  color: #ffffff;
+}
+
+.playlist-hero-cover {
+  width: 170px;
+  height: 170px;
+  border-radius: 8px;
+  background: linear-gradient(135deg, #5f2c82, #49a09d);
+  box-shadow: 0 8px 24px rgba(0, 0, 0, 0.45);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 3.5rem;
+  flex-shrink: 0;
+}
+
+.playlist-hero-details {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.playlist-type {
+  font-size: 0.7rem;
+  font-weight: 700;
+  letter-spacing: 1.2px;
+  opacity: 0.85;
+}
+
+.playlist-hero-details h1 {
+  font-size: 2.8rem;
+  font-weight: 800;
+  line-height: 1.1;
+}
+
+.playlist-description {
+  font-size: 0.85rem;
+  color: #b3b3b3;
+  max-width: 600px;
+}
+
+.playlist-metadata {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 0.85rem;
+  color: #d0d0d0;
+  margin-top: 4px;
+}
+
+.creator-name {
+  font-weight: 600;
+  color: #ffffff;
+}
+
+.dot {
+  font-size: 0.6rem;
+  opacity: 0.7;
+}
+
+/* Playlist Action Bar */
+.playlist-actions-bar {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  margin: 12px 0;
+}
+
+.play-playlist-btn {
+  background-color: #1db954;
+  color: #ffffff;
+  border: none;
+  padding: 12px 32px;
+  border-radius: 24px;
+  font-weight: 600;
+  font-size: 0.95rem;
+  cursor: pointer;
+  transition: transform 0.15s ease, background-color 0.15s ease;
+}
+
+.play-playlist-btn:hover {
+  background-color: #1ed760;
+  transform: scale(1.03);
+}
+
+.add-tracks-btn {
+  background-color: transparent;
+  color: #ffffff;
+  border: 1px solid rgba(255, 255, 255, 0.35);
+  padding: 10px 20px;
+  border-radius: 20px;
+  font-weight: 600;
+  font-size: 0.85rem;
+  cursor: pointer;
+  transition: border-color 0.15s ease, background-color 0.15s ease;
+}
+
+.add-tracks-btn:hover {
+  border-color: #ffffff;
+  background-color: rgba(255, 255, 255, 0.08);
+}
+
+.delete-playlist-btn {
+  background: none;
+  border: none;
+  font-size: 1.2rem;
+  cursor: pointer;
+  opacity: 0.6;
+  margin-left: auto;
+  transition: opacity 0.15s ease, transform 0.15s ease;
+}
+
+.delete-playlist-btn:hover {
+  opacity: 1;
+  transform: scale(1.1);
+}
+
+/* Track Row Remove Button */
+.row-actions {
+  text-align: right;
+  padding-right: 10px;
+}
+
+.remove-track-btn {
+  background: none;
+  border: none;
+  color: #888888;
+  font-size: 0.9rem;
+  cursor: pointer;
+  opacity: 0;
+  transition: opacity 0.15s ease, color 0.15s ease;
+}
+
+.song-row:hover .remove-track-btn {
+  opacity: 1;
+}
+
+.remove-track-btn:hover {
+  color: #ef4444;
+}
+
+/* Empty Playlist State */
+.empty-playlist-state {
+  text-align: center;
+  padding: 48px 20px;
+  color: #888888;
+  border: 1px dashed #2e2e2e;
+  border-radius: 10px;
+  margin-top: 10px;
+}
+
+.empty-playlist-state p {
+  margin-bottom: 14px;
+  font-size: 0.95rem;
+}

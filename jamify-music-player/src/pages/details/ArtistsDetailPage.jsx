@@ -1,13 +1,12 @@
 import { Link } from "react-router";
-import { Sidebar } from "../../components/Sidebar";
 import { allAlbums, allTracks, musicLibrary } from "../../data/music";
 import './ArtistsDetailPage.css';
 import formatTime from "../../utils/formatTime";
 
 
-export function ArtistsDetailPage({ 
-  setCurrentIndex, 
-  artistPageIndex, 
+export function ArtistsDetailPage({
+  setCurrentIndex,
+  artistPageIndex,
   setAlbumPageIndex,
   setMusicArray,
   setIsPlaying
@@ -25,94 +24,90 @@ export function ArtistsDetailPage({
 
 
   return (
-    <div className="app-container">
 
-      <Sidebar />
+    <main className="main-content">
 
-      <main className="main-content">
-
-        <section className="artist-hero banner-artist-1">
-          <div className="artist-hero-content">
-            <h1>{artist.artist}</h1>
-            <div className="artist-actions">
-              <button className="play-artist-btn">&#9654; Play</button>
-            </div>
+      <section className="artist-hero banner-artist-1">
+        <div className="artist-hero-content">
+          <h1>{artist.artist}</h1>
+          <div className="artist-actions">
+            <button className="play-artist-btn">&#9654; Play</button>
           </div>
-        </section>
+        </div>
+      </section>
 
-        <section className="songs-section">
-          <h2>Popular Songs</h2>
-          <table className="song-list">
-            <thead>
-              <tr>
-                <th>#</th>
-                <th>Title</th>
-                <th>Album</th>
-                <th>Time</th>
-              </tr>
-            </thead>
-            <tbody>
-              {artistTracks.map((track, index) => {
-                function handleClick() {
-                  const originalIndex = artistTracks.findIndex((t) => t.trackId === track.trackId);
+      <section className="songs-section">
+        <h2>Popular Songs</h2>
+        <table className="song-list">
+          <thead>
+            <tr>
+              <th>#</th>
+              <th>Title</th>
+              <th>Album</th>
+              <th>Time</th>
+            </tr>
+          </thead>
+          <tbody>
+            {artistTracks.map((track, index) => {
+              function handleClick() {
+                const originalIndex = artistTracks.findIndex((t) => t.trackId === track.trackId);
 
-                  setCurrentIndex(originalIndex);
-                  setIsPlaying(true);
-                  handleArrayChangeOnClick();
-                }
+                setCurrentIndex(originalIndex);
+                setIsPlaying(true);
+                handleArrayChangeOnClick();
+              }
 
-                return (
-                  <tr
-                    className="song-row"
-                    key={track.trackId}
-                    onClick={handleClick}
-                  >
-                    <td>{index + 1}</td>
-                    <td className="track-details">
-                      <img className="thumb" src={track.coverArt} />
-                      <div>
-                        <p className="title">{track.title}</p>
-                        <p className="artist">{track.artist}</p>
-                      </div>
-                    </td>
-                    <td>{track.album}</td>
-                    <td>{formatTime(track.duration)}</td>
-                  </tr>
-                )
-              })}
-
-            </tbody>
-          </table>
-        </section>
-
-        <h2>Discography</h2>
-        <section className="artist-albums-section">
-
-          {albums.map((album) => {
-            function handleClick() {
-              const originalIndex = allAlbums.findIndex(a => a.albumId === album.albumId);
-
-              setAlbumPageIndex(originalIndex);
-            }
-            return (
-              <Link to='/album-details' key={album.albumId} className="link">
-                <div className="albums-grid"  onClick={handleClick}>
-                  <div className="album-card">
-                    <img className="album-cover" src={album.coverArt} />
-                    <div className="album-info">
-                      <h3 className="album-title">{album.albumTitle}</h3>
-                      <span className="album-meta">Album • {album.tracks.length} Tracks</span>
+              return (
+                <tr
+                  className="song-row"
+                  key={track.trackId}
+                  onClick={handleClick}
+                >
+                  <td>{index + 1}</td>
+                  <td className="track-details">
+                    <img className="thumb" src={track.coverArt} />
+                    <div>
+                      <p className="title">{track.title}</p>
+                      <p className="artist">{track.artist}</p>
                     </div>
+                  </td>
+                  <td>{track.album}</td>
+                  <td>{formatTime(track.duration)}</td>
+                </tr>
+              )
+            })}
+
+          </tbody>
+        </table>
+      </section>
+
+      <h2>Discography</h2>
+      <section className="artist-albums-section">
+
+        {albums.map((album) => {
+          function handleClick() {
+            const originalIndex = allAlbums.findIndex(a => a.albumId === album.albumId);
+
+            setAlbumPageIndex(originalIndex);
+          }
+          return (
+            <Link to='/album-details' key={album.albumId} className="link">
+              <div className="albums-grid" onClick={handleClick}>
+                <div className="album-card">
+                  <img className="album-cover" src={album.coverArt} />
+                  <div className="album-info">
+                    <h3 className="album-title">{album.albumTitle}</h3>
+                    <span className="album-meta">Album • {album.tracks.length} Tracks</span>
                   </div>
                 </div>
-              </Link>
+              </div>
+            </Link>
 
-            )
-          })}
+          )
+        })}
 
-        </section>
+      </section>
 
-      </main>
-    </div>
+    </main>
   )
 }

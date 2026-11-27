@@ -1,7 +1,10 @@
 import { Link } from 'react-router'
 import './Sidebar.css'
+import { allPlaylists } from '../data/music'
 
-export function Sidebar() {
+export function Sidebar({ setPlaylistPageIndex, playlistArray }) {
+
+
   return (
     <>
       <aside className="sidebar">
@@ -23,6 +26,18 @@ export function Sidebar() {
           <ul>
             <li><Link to="/local-files">Local Files</Link></li>
             <li><Link to="/new-playlists" className="add-btn">+ New Playlist</Link></li>
+            {playlistArray.map(playlist => {
+              function handleClick() {
+                const originalIndex = playlistArray.findIndex(p => p.playlistId === playlist.playlistId);
+
+                setPlaylistPageIndex(originalIndex);
+              }
+
+              return (
+                <li><Link to="/playlist" onClick={handleClick}>{playlist.playlistTitle}</Link></li>
+              )
+            })}
+
           </ul>
         </div>
       </aside>

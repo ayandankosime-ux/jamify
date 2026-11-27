@@ -1,4 +1,3 @@
-import { Sidebar } from '../components/Sidebar';
 import { musicLibrary } from '../data/music';
 import { useState } from 'react';
 import { Link } from 'react-router';
@@ -19,66 +18,61 @@ export function ArtistsPage({ setArtistPageIndex }) {
     console.log(searchTerm);
   }
 
-  
+
 
   return (
     <>
-      <div className="app-container">
 
-        <Sidebar />
+      <main className="main-content">
 
-        <main className="main-content">
+        {/*<Header pageName='Artists' placeholder='Search artists...' /> */}
 
-          {/*<Header pageName='Artists' placeholder='Search artists...' /> */}
+        <header className="top-header">
+          <h1>Artists</h1>
+          <div className="search-box">
+            <input
+              type="text"
+              id="searchInput"
+              value={searchItem}
+              placeholder="Search artists..."
+              onInput={handleSearchInput}
+            />
+          </div>
+        </header>
 
-          <header className="top-header">
-            <h1>Artists</h1>
-            <div className="search-box">
-              <input
-                type="text"
-                id="searchInput"
-                value={searchItem}
-                placeholder="Search artists..."
-                onInput={handleSearchInput}
-              />
-            </div>
-          </header>
+        <section className="artists-grid">
 
-          <section className="artists-grid">
+          {filteredArtist.map((artist, index) => {
+            function handleClick() {
+              setArtistPageIndex(index);
+            }
 
-            {filteredArtist.map((artist, index) => {
-              function handleClick() {
-                setArtistPageIndex(index);
-              }
+            const tracks = artist.albums.flatMap(album => album.tracks);
+            console.log(tracks);
 
-              const tracks = artist.albums.flatMap(album => album.tracks);
-              console.log(tracks);
+            return (
+              <div
+                className="artist-card"
+                data-artist="Moses Sumney"
+                key={artist.artistId}
+                onClick={handleClick}
+              >
 
-              return (
-                <div
-                  className="artist-card"
-                  data-artist="Moses Sumney"
-                  key={artist.artistId}
-                  onClick={handleClick}
-                >
+                <Link to='/artist-details' className='link'>
+                  <img className="artist-avatar" src={artist.artistImage} />
+                  <div className="artist-info">
+                    <h3 className="artist-name">{artist.artist}</h3>
+                    <span className="artist-meta">{artist.albums.length} Album • {tracks.length} {tracks.length === 1 ? 'Track' : 'Tracks'}</span>
+                  </div>
+                </Link>
 
-                  <Link to='/artist-details' className='link'>
-                    <img className="artist-avatar" src={artist.artistImage} />
-                    <div className="artist-info">
-                      <h3 className="artist-name">{artist.artist}</h3>
-                      <span className="artist-meta">{artist.albums.length} Album • {tracks.length } {tracks.length === 1 ? 'Track' : 'Tracks'}</span>
-                    </div>
-                  </Link>
+              </div>
+            )
+          })}
 
-                </div>
-              )
-            })}
+        </section>
 
-          </section>
-
-        </main>
-
-      </div>
+      </main>
     </>
   )
 }
