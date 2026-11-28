@@ -1,4 +1,3 @@
-import { Sidebar } from "../../components/Sidebar";
 import { allAlbums, allTracks, musicLibrary } from "../../data/music";
 import formatTime from "../../utils/formatTime";
 import formatTotalDuration from "../../utils/formatTotalDuration";
@@ -47,9 +46,6 @@ export function AlbumsDetailPage({
   }
 
   return (
-    <div className="app-container">
-
-      <Sidebar />
 
       <main className="main-content">
 
@@ -95,16 +91,18 @@ export function AlbumsDetailPage({
                   setMusicArray(tracks);
                 }
 
-
-
                 return (
                   <tr
                     className="song-row"
-                    data-src={track.audio}
                     key={track.trackId}
-                    onClick={handleClick}
                   >
-                    <td>0{index + 1}</td>
+                    <td
+                      className="page-index"
+                      onClick={handleClick}
+                    >
+                      <span className="index-number">{index + 1 < 10 ? `0${index + 1}` : `${index + 1}` }</span>
+                      <span className="play-icon">▶</span>
+                    </td>
                     <td className="track-details">
                       <img
                         className="thumb"
@@ -124,7 +122,5 @@ export function AlbumsDetailPage({
         </section>
 
       </main>
-
-    </div >
   )
 }

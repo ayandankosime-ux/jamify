@@ -128,13 +128,16 @@ export function LibraryPage({
                 return (
                   <>
                     <tr
-                      className="song-row"
-                      data-src={track.audio}
-                      key={track.trackId}
+                    className="song-row"
+                    key={track.trackId}
+                  >
+                    <td
+                      className="page-index"
                       onClick={handleClick}
                     >
-
-                      <td>{index + 1}</td>
+                      <span className="index-number">{index + 1 < 10 ? `0${index + 1}` : `${index + 1}` }</span>
+                      <span className="play-icon">▶</span>
+                    </td>
                       <td className="track-details">
                         <img className="thumb" src={track.coverArt} />
                         <div>
@@ -151,7 +154,7 @@ export function LibraryPage({
                           onClick={handleLikeButtonClick}
                           title="Add to Liked"
                         >
-                          ❤️
+                          +
                         </button>
                       </td>
                     </tr>

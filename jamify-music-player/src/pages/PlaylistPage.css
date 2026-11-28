@@ -133,8 +133,24 @@
   padding-right: 10px;
 }
 
+.page-index {
+  text-align: center;
+}
+
+.page-index .play-icon {
+  display: none;
+}
+
+.page-index:hover {
+  background-color: rgba(82, 82, 82, 0.4);
+}
+
 .remove-track-btn {
+  margin-right: 10px;
   background: none;
+  border-radius: 50px;
+  width: 25px;
+  height: 25px;
   border: none;
   color: #888888;
   font-size: 0.9rem;
@@ -147,8 +163,17 @@
   opacity: 1;
 }
 
+.song-row:hover .page-index .index-number {
+  display: none;
+}
+
+.song-row:hover .page-index .play-icon {
+  display: inline;
+}
+
 .remove-track-btn:hover {
   color: #ef4444;
+  background-color: #525252;
 }
 
 /* Empty Playlist State */

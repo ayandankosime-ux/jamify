@@ -17,9 +17,9 @@ export function PlaylistPage({
   if (!selectedPlaylist) {
     return <main className="main-content"><p>Playlist not found.</p></main>;
   }
-  
+
   const tracks = selectedPlaylist.tracks;
-  const totalDuration = tracks.map(t => t.duration).reduce((total, duration) => (total + duration));
+  const totalDuration = tracks.map(t => t.duration).reduce((total, duration) => total + duration, 0);
 
   function handleArrayChangeOnClick() {
     setCurrentIndex(0);
@@ -84,15 +84,33 @@ export function PlaylistPage({
                   setMusicArray(tracks);
                 }
 
+                function handleTrackDeletion(e) {
+                  e.stopPropagation();
 
+                  const updatedTracks = tracks.filter(t => t.trackId !== track.trackId);
+                  const updatedPlaylists = playlistArray.map(playlist =>
+                    playlist.playlistId === selectedPlaylist.playlistId
+                      ? { ...playlist, tracks: updatedTracks }
+                      : playlist
+                  );
+
+                  setPlaylistArray(updatedPlaylists);
+                }
 
                 return (
                   <tr
                     className="song-row"
                     key={track.trackId}
-                    onClick={handleClick}
                   >
-                    <td>0{index + 1}</td>
+                    <td
+                      className="page-index"
+                      onClick={handleClick}
+                    >
+                      <span className="index-number">0{index + 1}</span>
+                      <span className="play-icon">▶</span>
+                    </td>
+
+
                     <td className="track-details">
                       <img className="thumb" src={track.coverArt} />
                       <div>
@@ -103,7 +121,11 @@ export function PlaylistPage({
                     <td>{track.album}</td>
                     <td>{formatTime(track.duration)}</td>
                     <td className="row-actions">
-                      <button className="remove-track-btn" title="Remove from playlist">✕</button>
+                      <button
+                        className="remove-track-btn"
+                        title="Remove from playlist"
+                        onClick={handleTrackDeletion}
+                      >✕</button>
                     </td>
                   </tr>
                 )

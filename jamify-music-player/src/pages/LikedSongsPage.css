@@ -69,6 +69,19 @@
   transition: transform 0.15s ease, opacity 0.15s ease;
 }
 
+.like-btn {
+  color: white;
+  height: 25px;
+  width: 25px;
+  border-radius: 50px;
+}
+
+
+.like-btn:hover {
+  background-color: rgb(56, 56, 56);
+  
+}
+
 .like-btn-image {
   height: 17px;
   background-color: white;
