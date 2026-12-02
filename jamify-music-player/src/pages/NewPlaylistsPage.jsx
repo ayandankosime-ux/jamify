@@ -1,9 +1,29 @@
+import { useState } from 'react';
 import { allTracks } from '../data/music';
 import formatTime from '../utils/formatTime';
 import './NewPlaylistsPage.css'
 
-export function NewPlaylistsPage() {
+export function NewPlaylistsPage({ userPlaylists, setUserPlaylists, setPlaylistTitle }) {
+  const [name, setName] = useState('');
+  const [playlistDescription, setPlaylistDescription] = useState('');
+  const [trackIdList, setTrackIdList] = useState([]);
 
+  function handleNewPlaylistCreation() {
+    if (!name.trim()) return;
+
+    const newPlaylistObject = {
+      playlistId: crypto.randomUUID(),
+      playlistTitle: name.trim(),
+      description: playlistDescription.trim(),
+      coverArt: 'images/image-playlist-3.jpeg',
+      trackIds: [...new Set(trackIdList)]
+    }
+
+    setUserPlaylists((prev) => [...prev, newPlaylistObject]);
+    setPlaylistTitle(userPlaylists);
+
+    console.log(userPlaylists);
+  }
 
   return (
     <>
@@ -24,15 +44,31 @@ export function NewPlaylistsPage() {
             <div className="playlist-inputs">
               <div className="input-group">
                 <label for="playlistName">Playlist Name</label>
-                <input type="text" id="playlistName" placeholder="My Awesome Playlist" />
+                <input
+                  type="text"
+                  id="playlistName"
+                  placeholder="My Awesome Playlist"
+                  value={name}
+                  onChange={(e) => setName(e.target.value)}
+                />
               </div>
 
               <div className="input-group">
                 <label for="playlistDesc">Description</label>
-                <textarea id="playlistDesc" placeholder="Add an optional description">Fresh local tracks and late-night vibes.</textarea>
+                <textarea
+                  id="playlistDesc"
+                  placeholder="Add an optional description"
+                  value={playlistDescription}
+                  onInput={(e) => setPlaylistDescription(e.target.value)}
+
+                ></textarea>
               </div>
 
-              <button className="save-playlist-btn" id="savePlaylistBtn">Save Playlist</button>
+              <button
+                className="save-playlist-btn"
+                id="savePlaylistBtn"
+                onClick={handleNewPlaylistCreation}
+              >Save Playlist</button>
             </div>
           </div>
         </section>
@@ -55,8 +91,15 @@ export function NewPlaylistsPage() {
             <tbody>
 
               {allTracks.map((track, index) => {
+                function handleAddToPlaylistButton() {
+                  //trackIdList.filter(t => t.trackIdList !== track.trackId);
+                  setTrackIdList(prev => ([...prev, track.trackId]));
+
+                  console.log(trackIdList);
+                }
+
                 return (
-                  <tr className="song-row">
+                  <tr className="song-row" key={track.trackId}>
                     <td>0{index + 1}</td>
                     <td className="track-details">
                       <img className="thumb cover-1" src={track.coverArt} />
@@ -67,7 +110,7 @@ export function NewPlaylistsPage() {
                     </td>
                     <td>{track.album}</td>
                     <td>{formatTime(track.duration)}</td>
-                    <td><button className="add-track-btn">+ Add</button></td>
+                    <td><button className="add-track-btn" onClick={handleAddToPlaylistButton}>+ Add</button></td>
                   </tr>
                 )
               })}

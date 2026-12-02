@@ -1,4 +1,5 @@
 import formatTime from "../utils/formatTime";
+import { allTracks } from "../data/music";
 import formatTotalDuration from "../utils/formatTotalDuration";
 import './PlaylistPage.css';
 
@@ -8,14 +9,21 @@ export function PlaylistPage({
   setMusicArray,
   setIsPlaying,
   playlistPageIndex,
-  setPlaylistArray,
-  playlistArray
+  setPlaylistTitle,
+  setUserPlaylists,
+  userPlaylists
 
 }) {
-  const selectedPlaylist = playlistArray[playlistPageIndex];
+  const allPlaylists = userPlaylists.map((playlist) => ({
+      ...playlist,
+      tracks: playlist.trackIds
+        .map((id) => allTracks.find((track) => track.trackId === id))
+        .filter(Boolean)
+    }));
+  const selectedPlaylist = allPlaylists[playlistPageIndex];
 
   if (!selectedPlaylist) {
-    return <main className="main-content"><p>Playlist not found.</p></main>;
+    return <main className="main-content playlist-not-found" ><p>Playlist not found.</p></main>;
   }
 
   const tracks = selectedPlaylist.tracks;
@@ -28,15 +36,18 @@ export function PlaylistPage({
   }
 
   function handleDeletePlaylist() {
-    const currentPlaylistIndex = playlistArray.findIndex(p => p.playlistId === selectedPlaylist.playlistId);
+    const currentPlaylistIndex = allPlaylists.findIndex(p => p.playlistId === selectedPlaylist.playlistId);
 
-    console.log(`deleted playlist ${playlistArray[currentPlaylistIndex].playlistTitle}`);
+    console.log(`deleted playlist: ${allPlaylists[currentPlaylistIndex].playlistTitle}, index: ${currentPlaylistIndex}`);
 
-    const updatedPlaylists = playlistArray.filter(
+    const updatedPlaylists = allPlaylists.filter(
       p => p.playlistId !== selectedPlaylist.playlistId
     );
 
-    setPlaylistArray(updatedPlaylists);
+    console.log(updatedPlaylists);
+
+    setUserPlaylists(updatedPlaylists);
+    setPlaylistTitle(updatedPlaylists);
   }
 
 
@@ -88,13 +99,13 @@ export function PlaylistPage({
                   e.stopPropagation();
 
                   const updatedTracks = tracks.filter(t => t.trackId !== track.trackId);
-                  const updatedPlaylists = playlistArray.map(playlist =>
+                  const updatedPlaylists = userPlaylists.map(playlist =>
                     playlist.playlistId === selectedPlaylist.playlistId
                       ? { ...playlist, tracks: updatedTracks }
                       : playlist
                   );
 
-                  setPlaylistArray(updatedPlaylists);
+                  setUserPlaylists(updatedPlaylists);
                 }
 
                 return (

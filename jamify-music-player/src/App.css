@@ -191,3 +191,10 @@ body {
   font-size: 0.75rem;
   color: #888;
 }
+
+.playlist-not-found {
+  font-weight: bold;
+  color: rgb(87, 87, 87);
+  font-size: 70px;
+  text-align: center;
+}

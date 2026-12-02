@@ -10,27 +10,58 @@ import { AlbumsDetailPage } from './pages/details/AlbumsDetailPage';
 import { PlaylistPage } from './pages/PlaylistPage';
 import { useState } from 'react';
 import './App.css';
-import { allPlaylists, allTracks } from './data/music';
+import { allTracks } from './data/music';
 import { BottomPlaybar } from './components/BottomPlaybar';
 import { Sidebar } from './components/Sidebar';
 
 function App() {
+  const [userPlaylists, setUserPlaylists] = useState([
+    {
+      playlistId: 'playlist-2',
+      playlistTitle: 'Dreamville & Friends',
+      description: 'Introspective bars and smooth hip-hop.',
+      coverArt: 'images/image-playlist-1.jpeg',
+      trackIds: ['track-1', 'track-2', 'track-7', 'track-8', 'track-4', 'track-20']
+    },
+    {
+      playlistId: 'playlist-3',
+      playlistTitle: 'Lo-Fi & Chill Beats',
+      description: 'Relaxing instrumental and jazz-hop vibes.',
+      coverArt: 'images/image-playlist-2.jpeg',
+      trackIds: ['track-9', 'track-15', 'track-6']
+    },
+    {
+      playlistId: 'playlist-4',
+      playlistTitle: 'Vibe & Confidence',
+      description: 'High-energy tracks to set the mood.',
+      coverArt: 'images/image-playlist-3.jpeg',
+      trackIds: ['track-1', 'track-3', 'track-6']
+    }
+  ]);
+
   const [isPlaying, setIsPlaying] = useState(false);
   const [currentIndex, setCurrentIndex] = useState(0);
   const [artistPageIndex, setArtistPageIndex] = useState(0);
   const [albumPageIndex, setAlbumPageIndex] = useState(0);
   const [playlistPageIndex, setPlaylistPageIndex] = useState(0);
   const [musicArray, setMusicArray] = useState(allTracks);
-  const [playlistArray, setPlaylistArray] = useState(allPlaylists);
+  const allPlaylists = userPlaylists.map((playlist) => ({
+    ...playlist,
+    tracks: playlist.trackIds
+      .map((id) => allTracks.find((track) => track.trackId === id))
+      .filter(Boolean)
+  }));
+  const [playlistTitle, setPlaylistTitle] = useState(allPlaylists); 
 
   return (
     <>
       <div className="app-container">
         <BrowserRouter>
 
-          <Sidebar 
+          <Sidebar
             setPlaylistPageIndex={setPlaylistPageIndex}
-            playlistArray={playlistArray}
+            playlistTitle={playlistTitle}
+            userPlaylists={userPlaylists}
           />
 
           <Routes>
@@ -108,6 +139,9 @@ function App() {
                 <NewPlaylistsPage
                   setCurrentIndex={setCurrentIndex}
                   currentIndex={currentIndex}
+                  userPlaylists={userPlaylists}
+                  setUserPlaylists={setUserPlaylists}
+                  setPlaylistTitle={setPlaylistTitle}
                 />
               }
             />
@@ -121,8 +155,10 @@ function App() {
                   setMusicArray={setMusicArray}
                   setIsPlaying={setIsPlaying}
                   playlistPageIndex={playlistPageIndex}
-                  setPlaylistArray={setPlaylistArray}
-                  playlistArray={playlistArray}
+                  allPlaylists={allPlaylists}
+                  setPlaylistTitle={setPlaylistTitle}
+                  setUserPlaylists={setUserPlaylists}
+                  userPlaylists={userPlaylists}
                 />
               }
             />

@@ -153,7 +153,7 @@ export const allAlbums = musicLibrary.flatMap((artist) => {
   )
 });
 
-export const userPlaylists = [
+/*export const userPlaylists = [
   {
     playlistId: 'playlist-2',
     playlistTitle: 'Dreamville & Friends',
@@ -183,3 +183,4 @@ export const allPlaylists = userPlaylists.map((playlist) => ({
     .map((id) => allTracks.find((track) => track.trackId === id))
     .filter(Boolean)
 }));
+*/
