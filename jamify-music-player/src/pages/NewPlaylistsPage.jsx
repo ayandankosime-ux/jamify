@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useState, useRef } from 'react';
 import { allTracks } from '../data/music';
 import formatTime from '../utils/formatTime';
 import './NewPlaylistsPage.css'
@@ -7,6 +7,8 @@ export function NewPlaylistsPage({ userPlaylists, setUserPlaylists, setPlaylistT
   const [name, setName] = useState('');
   const [playlistDescription, setPlaylistDescription] = useState('');
   const [trackIdList, setTrackIdList] = useState([]);
+  const [playlistCoverArt, setPlaylistCoverArt] = useState('images/image-playlist-3.jpeg');
+  const imageRef = useRef(null);
 
   function handleNewPlaylistCreation() {
     if (!name.trim()) return;
@@ -15,14 +17,25 @@ export function NewPlaylistsPage({ userPlaylists, setUserPlaylists, setPlaylistT
       playlistId: crypto.randomUUID(),
       playlistTitle: name.trim(),
       description: playlistDescription.trim(),
-      coverArt: 'images/image-playlist-3.jpeg',
+      coverArt: playlistCoverArt,
       trackIds: [...new Set(trackIdList)]
     }
 
     setUserPlaylists((prev) => [...prev, newPlaylistObject]);
     setPlaylistTitle(userPlaylists);
 
-    console.log(userPlaylists);
+    console.log(playlistCoverArt);
+  }
+
+  function handleFileChange(event) {
+    const file = event.target.files[0];
+
+    const objectURL = URL.createObjectURL(file);
+    setPlaylistCoverArt(objectURL);
+  }
+
+  function handleDivClick() {
+    imageRef.current?.click();
   }
 
   return (
@@ -36,10 +49,31 @@ export function NewPlaylistsPage({ userPlaylists, setUserPlaylists, setPlaylistT
 
         <section className="create-playlist-section">
           <div className="playlist-form-card">
-            <div className="playlist-cover-uploader" id="coverUploader" title="Click to change cover">
+            <div
+              className="playlist-cover-uploader"
+              id="coverUploader"
+              title="Click to change cover"
+              onClick={handleDivClick}
+            >
+
+
+              <img
+                src={playlistCoverArt}
+                alt="playlist cover art"
+                className="new-playlist-hero-cover"
+              />
               <span>🎵</span>
               <p>Upload Cover</p>
             </div>
+
+            <input
+              id='uploadedFile'
+              type="file"
+              onChange={handleFileChange}
+              accept='image/*'
+              style={{ display: 'none' }}
+              ref={imageRef}
+            />
 
             <div className="playlist-inputs">
               <div className="input-group">
@@ -91,11 +125,29 @@ export function NewPlaylistsPage({ userPlaylists, setUserPlaylists, setPlaylistT
             <tbody>
 
               {allTracks.map((track, index) => {
+                //const [isAdded, setIsAdded] = useState(false)
                 function handleAddToPlaylistButton() {
                   //trackIdList.filter(t => t.trackIdList !== track.trackId);
                   setTrackIdList(prev => ([...prev, track.trackId]));
 
                   console.log(trackIdList);
+                }
+
+                let isAdded = false;
+
+                function handleAddSongIndicator() {
+                  if (isAdded) {
+                    isAdded = false;
+
+                  } else {
+                    isAdded = true;
+
+                  }
+                }
+
+                function handleNewPlaylist() {
+                  handleAddToPlaylistButton();
+                  handleAddSongIndicator();
                 }
 
                 return (
@@ -110,7 +162,12 @@ export function NewPlaylistsPage({ userPlaylists, setUserPlaylists, setPlaylistT
                     </td>
                     <td>{track.album}</td>
                     <td>{formatTime(track.duration)}</td>
-                    <td><button className="add-track-btn" onClick={handleAddToPlaylistButton}>+ Add</button></td>
+                    <td>
+                      <button
+                        className="add-track-btn"
+                        onClick={handleNewPlaylist}
+                      >{isAdded === true ? 'Added' : 'Add'}</button>
+                    </td>
                   </tr>
                 )
               })}
